@@ -33,9 +33,9 @@ criminalidad-medellin/
 ├── data/
 │   └── raw/                          # datasets originales, sin modificar
 ├── notebooks/
-│   └── diagnostico_calidad.ipynb     # carga, inspección y diagnóstico
+│   └── data_quality.ipynb            # carga, inspección y diagnóstico
 └── reports/
-    └── informe_diagnostico.md        # informe técnico con hallazgos y conclusiones
+    └── data_quality.md               # informe técnico con hallazgos y conclusiones
 ```
 
 ## Requisitos
@@ -60,7 +60,7 @@ jupyter lab
 
 En macOS o Linux, el entorno se activa con `source .venv/bin/activate`.
 
-En JupyterLab, abre `notebooks/diagnostico_calidad.ipynb` y ejecuta **Run → Restart Kernel and Run All Cells**.
+En JupyterLab, abre `notebooks/data_quality.ipynb` y ejecuta **Run → Restart Kernel and Run All Cells**.
 
 **Nota sobre la carga:** el archivo del Banco Mundial se carga con `skiprows=4`, porque sus cuatro primeras líneas son metadatos. Los archivos de MEData usan coma como separador y codificación UTF-8.
 
@@ -71,4 +71,4 @@ En JupyterLab, abre `notebooks/diagnostico_calidad.ipynb` y ejecuta **Run → Re
 - `Codigo_comuna` contiene `SIN DATO` (3,4 % de los casos de 2020–2023) y códigos escritos como entero y como decimal.
 - `Fecha_hecho` tiene distinto tipo y significado en los dos datasets de Medellín.
 
-El detalle se encuentra en el [informe técnico](reports/informe_diagnostico.md).
+El detalle se encuentra en el [informe técnico](reports/data_quality.md).
