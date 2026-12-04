@@ -4,7 +4,7 @@
 **Aprendiz:** Liliana Sofia Panesso Mendez
 **Programa:** Análisis y Desarrollo de Software, SENA
 **Fecha:** 4 de noviembre de 2026
-**Notebook de soporte:** [`notebooks/diagnostico_calidad.ipynb`](../notebooks/diagnostico_calidad.ipynb)
+**Notebook de soporte:** [`notebooks/data_quality.ipynb`](../notebooks/data_quality.ipynb)
 
 ---
 
