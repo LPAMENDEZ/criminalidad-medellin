@@ -1,0 +1,521 @@
+anio,conducta,codigo_comuna,casos
+2020,Extorsión,1,16
+2020,Extorsión,10,100
+2020,Extorsión,11,30
+2020,Extorsión,12,35
+2020,Extorsión,13,20
+2020,Extorsión,14,32
+2020,Extorsión,15,24
+2020,Extorsión,16,48
+2020,Extorsión,2,6
+2020,Extorsión,3,16
+2020,Extorsión,4,23
+2020,Extorsión,5,27
+2020,Extorsión,6,17
+2020,Extorsión,60,15
+2020,Extorsión,7,36
+2020,Extorsión,70,5
+2020,Extorsión,8,21
+2020,Extorsión,80,9
+2020,Extorsión,9,19
+2020,Extorsión,90,8
+2021,Extorsión,1,20
+2021,Extorsión,10,148
+2021,Extorsión,11,39
+2021,Extorsión,12,33
+2021,Extorsión,13,32
+2021,Extorsión,14,28
+2021,Extorsión,15,17
+2021,Extorsión,16,51
+2021,Extorsión,2,9
+2021,Extorsión,3,20
+2021,Extorsión,4,38
+2021,Extorsión,5,26
+2021,Extorsión,6,25
+2021,Extorsión,60,21
+2021,Extorsión,7,32
+2021,Extorsión,70,3
+2021,Extorsión,8,23
+2021,Extorsión,80,10
+2021,Extorsión,9,36
+2021,Extorsión,90,2
+2022,Extorsión,1,11
+2022,Extorsión,10,104
+2022,Extorsión,11,22
+2022,Extorsión,12,14
+2022,Extorsión,13,19
+2022,Extorsión,14,21
+2022,Extorsión,15,15
+2022,Extorsión,16,43
+2022,Extorsión,2,16
+2022,Extorsión,3,24
+2022,Extorsión,4,27
+2022,Extorsión,5,30
+2022,Extorsión,6,12
+2022,Extorsión,60,22
+2022,Extorsión,7,23
+2022,Extorsión,70,8
+2022,Extorsión,8,14
+2022,Extorsión,80,12
+2022,Extorsión,9,19
+2022,Extorsión,90,3
+2023,Extorsión,1,21
+2023,Extorsión,10,94
+2023,Extorsión,11,59
+2023,Extorsión,12,37
+2023,Extorsión,13,44
+2023,Extorsión,14,39
+2023,Extorsión,15,22
+2023,Extorsión,16,66
+2023,Extorsión,2,21
+2023,Extorsión,3,15
+2023,Extorsión,4,44
+2023,Extorsión,5,47
+2023,Extorsión,6,25
+2023,Extorsión,60,19
+2023,Extorsión,7,47
+2023,Extorsión,8,35
+2023,Extorsión,80,42
+2023,Extorsión,9,48
+2023,Extorsión,90,1
+2023,Extorsión,,50
+2020,Homicidio,1,11
+2020,Homicidio,2,13
+2020,Homicidio,3,13
+2020,Homicidio,4,28
+2020,Homicidio,5,37
+2020,Homicidio,6,17
+2020,Homicidio,7,32
+2020,Homicidio,8,26
+2020,Homicidio,9,14
+2020,Homicidio,10,58
+2020,Homicidio,11,9
+2020,Homicidio,12,10
+2020,Homicidio,13,25
+2020,Homicidio,14,2
+2020,Homicidio,15,7
+2020,Homicidio,16,27
+2020,Homicidio,60,16
+2020,Homicidio,70,10
+2020,Homicidio,80,10
+2020,Homicidio,90,4
+2021,Homicidio,1,12
+2021,Homicidio,2,13
+2021,Homicidio,3,20
+2021,Homicidio,4,37
+2021,Homicidio,5,17
+2021,Homicidio,6,18
+2021,Homicidio,7,24
+2021,Homicidio,8,23
+2021,Homicidio,9,11
+2021,Homicidio,10,80
+2021,Homicidio,11,17
+2021,Homicidio,12,7
+2021,Homicidio,13,21
+2021,Homicidio,14,9
+2021,Homicidio,15,14
+2021,Homicidio,16,27
+2021,Homicidio,50,1
+2021,Homicidio,60,30
+2021,Homicidio,70,11
+2021,Homicidio,80,4
+2021,Homicidio,90,9
+2022,Homicidio,1,12
+2022,Homicidio,2,14
+2022,Homicidio,3,13
+2022,Homicidio,4,32
+2022,Homicidio,5,19
+2022,Homicidio,6,13
+2022,Homicidio,7,35
+2022,Homicidio,8,18
+2022,Homicidio,9,18
+2022,Homicidio,10,75
+2022,Homicidio,11,19
+2022,Homicidio,12,4
+2022,Homicidio,13,29
+2022,Homicidio,14,6
+2022,Homicidio,15,14
+2022,Homicidio,16,25
+2022,Homicidio,50,1
+2022,Homicidio,60,26
+2022,Homicidio,70,7
+2022,Homicidio,80,6
+2022,Homicidio,90,5
+2023,Homicidio,1,13
+2023,Homicidio,2,11
+2023,Homicidio,3,22
+2023,Homicidio,4,28
+2023,Homicidio,5,20
+2023,Homicidio,6,18
+2023,Homicidio,7,22
+2023,Homicidio,8,22
+2023,Homicidio,9,16
+2023,Homicidio,10,70
+2023,Homicidio,11,15
+2023,Homicidio,12,5
+2023,Homicidio,13,11
+2023,Homicidio,14,8
+2023,Homicidio,15,10
+2023,Homicidio,16,18
+2023,Homicidio,50,2
+2023,Homicidio,60,13
+2023,Homicidio,70,5
+2023,Homicidio,80,9
+2023,Homicidio,90,5
+2020,Hurto a persona,1,280
+2020,Hurto a persona,10,8286
+2020,Hurto a persona,11,2820
+2020,Hurto a persona,12,1055
+2020,Hurto a persona,13,490
+2020,Hurto a persona,14,2713
+2020,Hurto a persona,15,1274
+2020,Hurto a persona,16,2171
+2020,Hurto a persona,2,233
+2020,Hurto a persona,3,574
+2020,Hurto a persona,4,1653
+2020,Hurto a persona,5,1567
+2020,Hurto a persona,50,6
+2020,Hurto a persona,6,383
+2020,Hurto a persona,60,229
+2020,Hurto a persona,7,1487
+2020,Hurto a persona,70,84
+2020,Hurto a persona,8,883
+2020,Hurto a persona,80,167
+2020,Hurto a persona,9,1073
+2020,Hurto a persona,90,207
+2020,Hurto a persona,,4
+2021,Hurto a persona,1,344
+2021,Hurto a persona,10,8921
+2021,Hurto a persona,11,4070
+2021,Hurto a persona,12,1508
+2021,Hurto a persona,13,660
+2021,Hurto a persona,14,4392
+2021,Hurto a persona,15,1525
+2021,Hurto a persona,16,3138
+2021,Hurto a persona,2,331
+2021,Hurto a persona,3,585
+2021,Hurto a persona,4,1793
+2021,Hurto a persona,5,1913
+2021,Hurto a persona,50,16
+2021,Hurto a persona,6,563
+2021,Hurto a persona,60,389
+2021,Hurto a persona,7,1680
+2021,Hurto a persona,70,127
+2021,Hurto a persona,8,865
+2021,Hurto a persona,80,209
+2021,Hurto a persona,9,1312
+2021,Hurto a persona,90,303
+2021,Hurto a persona,,6
+2022,Hurto a persona,1,390
+2022,Hurto a persona,10,10280
+2022,Hurto a persona,11,5454
+2022,Hurto a persona,12,1591
+2022,Hurto a persona,13,623
+2022,Hurto a persona,14,4817
+2022,Hurto a persona,15,1618
+2022,Hurto a persona,16,2997
+2022,Hurto a persona,2,309
+2022,Hurto a persona,3,673
+2022,Hurto a persona,4,2188
+2022,Hurto a persona,5,2176
+2022,Hurto a persona,50,16
+2022,Hurto a persona,6,638
+2022,Hurto a persona,60,463
+2022,Hurto a persona,7,1628
+2022,Hurto a persona,70,152
+2022,Hurto a persona,8,993
+2022,Hurto a persona,80,264
+2022,Hurto a persona,9,1444
+2022,Hurto a persona,90,374
+2022,Hurto a persona,,51
+2023,Hurto a persona,1,275
+2023,Hurto a persona,10,5888
+2023,Hurto a persona,11,2822
+2023,Hurto a persona,12,843
+2023,Hurto a persona,13,500
+2023,Hurto a persona,14,3086
+2023,Hurto a persona,15,836
+2023,Hurto a persona,16,1609
+2023,Hurto a persona,2,222
+2023,Hurto a persona,3,426
+2023,Hurto a persona,4,1545
+2023,Hurto a persona,5,1204
+2023,Hurto a persona,50,3
+2023,Hurto a persona,6,394
+2023,Hurto a persona,60,532
+2023,Hurto a persona,7,1189
+2023,Hurto a persona,70,1
+2023,Hurto a persona,8,843
+2023,Hurto a persona,80,313
+2023,Hurto a persona,9,941
+2023,Hurto a persona,90,30
+2023,Hurto a persona,,4204
+2020,Hurto de carro,1,16
+2020,Hurto de carro,10,101
+2020,Hurto de carro,11,90
+2020,Hurto de carro,12,55
+2020,Hurto de carro,13,17
+2020,Hurto de carro,14,24
+2020,Hurto de carro,15,62
+2020,Hurto de carro,16,81
+2020,Hurto de carro,2,13
+2020,Hurto de carro,3,19
+2020,Hurto de carro,4,75
+2020,Hurto de carro,5,66
+2020,Hurto de carro,6,30
+2020,Hurto de carro,60,37
+2020,Hurto de carro,7,71
+2020,Hurto de carro,70,5
+2020,Hurto de carro,8,62
+2020,Hurto de carro,80,21
+2020,Hurto de carro,9,82
+2020,Hurto de carro,90,4
+2021,Hurto de carro,1,8
+2021,Hurto de carro,10,64
+2021,Hurto de carro,11,123
+2021,Hurto de carro,12,55
+2021,Hurto de carro,13,24
+2021,Hurto de carro,14,29
+2021,Hurto de carro,15,42
+2021,Hurto de carro,16,71
+2021,Hurto de carro,2,9
+2021,Hurto de carro,3,27
+2021,Hurto de carro,4,86
+2021,Hurto de carro,5,79
+2021,Hurto de carro,50,6
+2021,Hurto de carro,6,24
+2021,Hurto de carro,60,40
+2021,Hurto de carro,7,60
+2021,Hurto de carro,70,3
+2021,Hurto de carro,8,42
+2021,Hurto de carro,80,15
+2021,Hurto de carro,9,71
+2021,Hurto de carro,90,17
+2022,Hurto de carro,1,9
+2022,Hurto de carro,10,97
+2022,Hurto de carro,11,155
+2022,Hurto de carro,12,62
+2022,Hurto de carro,13,38
+2022,Hurto de carro,14,21
+2022,Hurto de carro,15,48
+2022,Hurto de carro,16,81
+2022,Hurto de carro,2,11
+2022,Hurto de carro,3,26
+2022,Hurto de carro,4,77
+2022,Hurto de carro,5,88
+2022,Hurto de carro,6,40
+2022,Hurto de carro,60,27
+2022,Hurto de carro,7,52
+2022,Hurto de carro,70,4
+2022,Hurto de carro,8,50
+2022,Hurto de carro,80,16
+2022,Hurto de carro,9,79
+2022,Hurto de carro,90,16
+2022,Hurto de carro,,7
+2023,Hurto de carro,1,10
+2023,Hurto de carro,10,76
+2023,Hurto de carro,11,119
+2023,Hurto de carro,12,50
+2023,Hurto de carro,13,43
+2023,Hurto de carro,14,28
+2023,Hurto de carro,15,34
+2023,Hurto de carro,16,58
+2023,Hurto de carro,2,9
+2023,Hurto de carro,3,16
+2023,Hurto de carro,4,64
+2023,Hurto de carro,5,67
+2023,Hurto de carro,50,1
+2023,Hurto de carro,6,29
+2023,Hurto de carro,60,12
+2023,Hurto de carro,7,65
+2023,Hurto de carro,8,39
+2023,Hurto de carro,80,14
+2023,Hurto de carro,9,56
+2023,Hurto de carro,,126
+2020,Hurto de moto,1,118
+2020,Hurto de moto,10,496
+2020,Hurto de moto,11,154
+2020,Hurto de moto,12,194
+2020,Hurto de moto,13,126
+2020,Hurto de moto,14,82
+2020,Hurto de moto,15,162
+2020,Hurto de moto,16,283
+2020,Hurto de moto,2,75
+2020,Hurto de moto,3,240
+2020,Hurto de moto,4,415
+2020,Hurto de moto,5,319
+2020,Hurto de moto,50,3
+2020,Hurto de moto,6,222
+2020,Hurto de moto,60,144
+2020,Hurto de moto,7,461
+2020,Hurto de moto,70,27
+2020,Hurto de moto,8,301
+2020,Hurto de moto,80,58
+2020,Hurto de moto,9,344
+2020,Hurto de moto,90,20
+2021,Hurto de moto,1,141
+2021,Hurto de moto,10,448
+2021,Hurto de moto,11,145
+2021,Hurto de moto,12,149
+2021,Hurto de moto,13,176
+2021,Hurto de moto,14,61
+2021,Hurto de moto,15,157
+2021,Hurto de moto,16,250
+2021,Hurto de moto,2,127
+2021,Hurto de moto,3,322
+2021,Hurto de moto,4,491
+2021,Hurto de moto,5,384
+2021,Hurto de moto,50,1
+2021,Hurto de moto,6,253
+2021,Hurto de moto,60,200
+2021,Hurto de moto,7,503
+2021,Hurto de moto,70,19
+2021,Hurto de moto,8,337
+2021,Hurto de moto,80,80
+2021,Hurto de moto,9,514
+2021,Hurto de moto,90,18
+2022,Hurto de moto,1,212
+2022,Hurto de moto,10,589
+2022,Hurto de moto,11,278
+2022,Hurto de moto,12,250
+2022,Hurto de moto,13,252
+2022,Hurto de moto,14,77
+2022,Hurto de moto,15,144
+2022,Hurto de moto,16,378
+2022,Hurto de moto,2,159
+2022,Hurto de moto,3,339
+2022,Hurto de moto,4,576
+2022,Hurto de moto,5,418
+2022,Hurto de moto,50,4
+2022,Hurto de moto,6,294
+2022,Hurto de moto,60,215
+2022,Hurto de moto,7,435
+2022,Hurto de moto,70,34
+2022,Hurto de moto,8,351
+2022,Hurto de moto,80,155
+2022,Hurto de moto,9,557
+2022,Hurto de moto,90,49
+2022,Hurto de moto,,57
+2023,Hurto de moto,1,133
+2023,Hurto de moto,10,593
+2023,Hurto de moto,11,247
+2023,Hurto de moto,12,180
+2023,Hurto de moto,13,246
+2023,Hurto de moto,14,87
+2023,Hurto de moto,15,107
+2023,Hurto de moto,16,269
+2023,Hurto de moto,2,131
+2023,Hurto de moto,3,286
+2023,Hurto de moto,4,539
+2023,Hurto de moto,5,360
+2023,Hurto de moto,50,2
+2023,Hurto de moto,6,278
+2023,Hurto de moto,60,119
+2023,Hurto de moto,7,501
+2023,Hurto de moto,70,3
+2023,Hurto de moto,8,366
+2023,Hurto de moto,80,63
+2023,Hurto de moto,9,396
+2023,Hurto de moto,90,12
+2023,Hurto de moto,,891
+2020,Hurto a residencia,1,85
+2020,Hurto a residencia,10,323
+2020,Hurto a residencia,11,496
+2020,Hurto a residencia,12,408
+2020,Hurto a residencia,13,156
+2020,Hurto a residencia,14,490
+2020,Hurto a residencia,15,115
+2020,Hurto a residencia,16,489
+2020,Hurto a residencia,2,46
+2020,Hurto a residencia,3,109
+2020,Hurto a residencia,4,134
+2020,Hurto a residencia,5,184
+2020,Hurto a residencia,50,3
+2020,Hurto a residencia,6,109
+2020,Hurto a residencia,60,90
+2020,Hurto a residencia,7,288
+2020,Hurto a residencia,70,24
+2020,Hurto a residencia,8,203
+2020,Hurto a residencia,80,101
+2020,Hurto a residencia,9,182
+2020,Hurto a residencia,90,77
+2020,Hurto a residencia,,4
+2021,Hurto a residencia,1,74
+2021,Hurto a residencia,10,225
+2021,Hurto a residencia,11,586
+2021,Hurto a residencia,12,324
+2021,Hurto a residencia,13,126
+2021,Hurto a residencia,14,466
+2021,Hurto a residencia,15,121
+2021,Hurto a residencia,16,494
+2021,Hurto a residencia,2,40
+2021,Hurto a residencia,3,111
+2021,Hurto a residencia,4,122
+2021,Hurto a residencia,5,107
+2021,Hurto a residencia,50,4
+2021,Hurto a residencia,6,84
+2021,Hurto a residencia,60,120
+2021,Hurto a residencia,7,177
+2021,Hurto a residencia,70,47
+2021,Hurto a residencia,8,138
+2021,Hurto a residencia,80,78
+2021,Hurto a residencia,9,178
+2021,Hurto a residencia,90,55
+2022,Hurto a residencia,1,78
+2022,Hurto a residencia,10,190
+2022,Hurto a residencia,11,473
+2022,Hurto a residencia,12,147
+2022,Hurto a residencia,13,69
+2022,Hurto a residencia,14,375
+2022,Hurto a residencia,15,56
+2022,Hurto a residencia,16,347
+2022,Hurto a residencia,2,35
+2022,Hurto a residencia,3,94
+2022,Hurto a residencia,4,109
+2022,Hurto a residencia,5,84
+2022,Hurto a residencia,50,1
+2022,Hurto a residencia,6,50
+2022,Hurto a residencia,60,80
+2022,Hurto a residencia,7,194
+2022,Hurto a residencia,70,16
+2022,Hurto a residencia,8,77
+2022,Hurto a residencia,80,53
+2022,Hurto a residencia,9,161
+2022,Hurto a residencia,90,63
+2022,Hurto a residencia,,8
+2023,Hurto a residencia,1,40
+2023,Hurto a residencia,10,86
+2023,Hurto a residencia,11,160
+2023,Hurto a residencia,12,78
+2023,Hurto a residencia,13,50
+2023,Hurto a residencia,14,139
+2023,Hurto a residencia,15,26
+2023,Hurto a residencia,16,136
+2023,Hurto a residencia,2,30
+2023,Hurto a residencia,3,41
+2023,Hurto a residencia,4,62
+2023,Hurto a residencia,5,36
+2023,Hurto a residencia,50,3
+2023,Hurto a residencia,6,14
+2023,Hurto a residencia,60,18
+2023,Hurto a residencia,7,81
+2023,Hurto a residencia,8,66
+2023,Hurto a residencia,80,19
+2023,Hurto a residencia,9,62
+2023,Hurto a residencia,90,2
+2023,Hurto a residencia,,354
+2020,Hurto de semoviente,13,1
+2020,Hurto de semoviente,14,1
+2020,Hurto de semoviente,6,1
+2020,Hurto de semoviente,60,3
+2020,Hurto de semoviente,80,1
+2020,Hurto de semoviente,9,1
+2020,Hurto de semoviente,90,2
+2021,Hurto de semoviente,5,1
+2021,Hurto de semoviente,60,2
+2021,Hurto de semoviente,80,2
+2022,Hurto de semoviente,50,1
+2022,Hurto de semoviente,60,1
+2022,Hurto de semoviente,80,2
+2023,Hurto de semoviente,60,1
+2023,Hurto de semoviente,7,1
