@@ -1251,31 +1251,97 @@ Una sección por paso. En el Paso 3, una tabla con las columnas: Revisión | Res
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (modelo Claude Opus 5.5) |
+| Técnica(s) de prompting | Rol o persona, Contexto estructurado, Delimitadores, Restricciones, Formato de salida, Paso a paso, Solicitud de alternativas |
+| Objetivo del prompt | Obtener dos estructuras posibles para la presentación de 8 a 10 minutos, elegir una y preparar las notas del orador |
+| Evidencia del resultado | Presentación de 8 diapositivas (opción B); `docs/ai_conversations/momento9_sustentacion.md` |
 
 ```text
+<rol>
+Actúa como asesor de presentaciones académicas de análisis de datos. Ayudas a aprendices del SENA a explicar resultados con claridad ante un instructor, sin exagerar ni afirmar más de lo que muestran los datos.
+</rol>
 
+<contexto>
+Proyecto final SENA (GA1-220501094-01-AA1-EV09). Debo sustentar el proyecto en una presentación de 8 a 10 minutos con 5 a 8 diapositivas.
+Pregunta analítica: ¿Cuáles son los delitos con mayor cantidad de casos registrados en Medellín y cómo ha variado su número de casos entre 2020 y 2025?
+El informe completo está en reports/analytical_report.md y las 6 figuras en reports/figures/. La bitácora de uso de IA está en prompts.md.
+</contexto>
+
+<instruccion>
+1. Lee reports/analytical_report.md, la lista de figuras de reports/figures/ y las secciones 12.1 y 12.2 de prompts.md.
+2. Propón dos estructuras distintas para la presentación:
+   - Opción A: siguiendo el orden del informe (problema, datos, método, resultados, conclusiones).
+   - Opción B: empezando por el hallazgo principal y después explicando cómo se llegó a él.
+3. Para cada opción, da una tabla con: número de diapositiva, título, idea principal (una frase), figura o tabla que usaría (máximo 3 figuras en toda la presentación) y tiempo en minutos.
+4. Compara las dos opciones en 3 o 4 líneas y recomienda una, explicando por qué.
+5. Para la opción recomendada, escribe las notas del orador de cada diapositiva: lo que debo decir, en primera persona, en 3 a 5 frases cortas.
+</instruccion>
+
+<restricciones>
+- Usa solo cifras que aparezcan en reports/analytical_report.md. Si necesitas una cifra que no está, escribe [VERIFICAR].
+- Los tiempos deben sumar entre 8 y 10 minutos y cada opción debe tener entre 5 y 8 diapositivas.
+- Incluye en ambas opciones una diapositiva sobre limitaciones y otra sobre cómo usé la IA (técnicas y errores que detecté).
+- Habla de "casos registrados", no de "delitos ocurridos", y no uses lenguaje causal.
+- Números en formato colombiano.
+- No modifiques ni crees archivos. Solo responde en el chat.
+</restricciones>
+
+<formato>
+Títulos ## para cada opción, tablas Markdown y las notas del orador en una lista numerada por diapositiva. Al final, la suma de minutos de cada opción y la lista de marcas [VERIFICAR], si quedó alguna.
+</formato>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Revisé las dos opciones: ambas tienen 8 diapositivas, suman 9,5 minutos, usan las figuras 1, 3 y 4, e incluyen limitaciones y uso de la IA, como pedí. Elegí la opción B porque responde la pregunta en el primer minuto y deja el método para cuando ya se conoce el resultado. Con apoyo de un asistente de IA recalculé las variaciones que aparecen en las notas del orador y la IA las confirmó: 33.765 casos en 2025 frente a 25.692 en 2020 es +31,4 %, frente a 43.059 en 2023 es −21,6 %, y extorsión de 634 a 972 casos es +53,3 %. Confirmé en la figura 4 que rojo es aumento y azul es disminución, como dice la nota de la diapositiva 3; en el código del notebook la paleta es RdBu_r. Como la opción B no tiene portada, decidí poner mi nombre, la ficha y la pregunta en el encabezado de la primera diapositiva. Por sugerencia de la IA, esos datos van en letra pequeña, dejando el título y la figura 1 como lo más visible, y agregué una frase de presentación al inicio de la nota 1; con ella la presentación pasa de 9,5 a unos 9,7 minutos, dentro del límite. Las diapositivas las armé con apoyo de un asistente de IA a partir de esta estructura y de las notas del orador, usando las figuras del repositorio.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (modelo Claude Opus 5.5) |
+| Técnica(s) de prompting | Rol o persona, Contexto estructurado, Delimitadores, Few-shot (pregunta y respuesta de ejemplo), Restricciones, Formato de salida, Paso a paso, Autoverificación |
+| Objetivo del prompt | Practicar la sustentación con 10 preguntas probables del instructor y respuestas verificadas contra el informe |
+| Evidencia del resultado | `docs/ai_conversations/momento9_sustentacion.md` |
 
 ```text
+<rol>
+Actúa como instructor del SENA que evalúa la sustentación de un proyecto de análisis de datos. Haces preguntas exigentes pero justas, de las que revelan si el aprendiz entiende su proyecto o solo lo repite.
+</rol>
 
+<contexto>
+Voy a sustentar el proyecto "Análisis de los delitos más frecuentes en Medellín y su variación a través del tiempo" (GA1-220501094-01-AA1-EV09). El informe está en reports/analytical_report.md, el análisis en notebooks/analytical_report.ipynb y la bitácora de IA en prompts.md.
+</contexto>
+
+<ejemplo>
+Pregunta: ¿Por qué no uniste los datos de MEData y del Ministerio de Defensa en una sola serie?
+Respuesta: Porque las dos fuentes registran cantidades distintas para la misma conducta y el mismo año; en hurto a residencia de 2020 el Ministerio registra 58,6 % menos casos que MEData. Si las uniera, algunos cambios en la serie vendrían del cambio de fuente y no de los registros. Por eso usé el Ministerio para 2020–2025 y MEData solo para el análisis por comuna.
+Dónde verificarlo: informe, apartado de datos; notebooks/data_preparation.ipynb, sección 4.4.
+</ejemplo>
+
+<instruccion>
+1. Lee el informe, la sección 6 del notebook y las secciones 12.1 y 12.2 de prompts.md.
+2. Escribe 10 preguntas que podría hacerme el instructor, con el mismo formato del <ejemplo>:
+   - 3 sobre datos y método (fuentes, limpieza, criterios como el umbral de 30 casos, la regla 1,5 × RIC o Spearman).
+   - 3 sobre resultados y hallazgos.
+   - 2 sobre limitaciones.
+   - 2 sobre el uso de la IA (técnicas, errores detectados y cómo verifiqué).
+   Al menos 2 de las 10 deben ser preguntas difíciles o "trampa", por ejemplo sobre causalidad o sobre el año base 2020.
+3. Autoverificación: al terminar, revisa cada cifra de tus respuestas contra el informe y dime en una tabla cuáles comprobaste y dónde están.
+</instruccion>
+
+<restricciones>
+- Respuestas de máximo 4 frases, en primera persona, como las diría yo.
+- Usa solo cifras y hechos del informe, del notebook o de prompts.md. Si algo no está, escribe [VERIFICAR].
+- Habla de "casos registrados" y no uses lenguaje causal en las respuestas.
+- Números en formato colombiano.
+- No modifiques ni crees archivos. Solo responde en el chat.
+</restricciones>
+
+<formato>
+Las 10 preguntas numeradas, agrupadas por tema con títulos ##. Al final, la tabla de autoverificación con las columnas: Cifra | Pregunta | Dónde está.
+</formato>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Ejecuté el prompt dos veces. En la segunda ejecución, la IA quitó de la pregunta 3 la frase "Spearman, que trabaja con rangos, es menos sensible a ellos", porque es un dato general de estadística que no está en el informe, el notebook ni prompts.md, y la restricción pedía usar solo esos archivos. Revisé las 10 preguntas y la tabla de autoverificación: cada cifra tiene su ubicación y no quedaron marcas [VERIFICAR]. Dos cifras no están en el informe: el coeficiente de Pearson 0,54 está en la sección 5.5 del notebook y "29 de 29 celdas" está en el apartado 9 de la bitácora. Corregí la respuesta de la pregunta 1: la IA afirmaba que las filas repetidas "son hechos distintos", pero eso no se puede saber porque la fuente no tiene un identificador por caso; en la sustentación diré que no puedo saber si son duplicados y que por eso los traté como registros distintos del mismo día.
 
 **Prompt 3:**
 
@@ -1408,7 +1474,7 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 7. Hallazgos | | X | X | X | X | X | X | | | X | X | |
 | 8. Informe | | | X | X | X | X | X | | X | X | X | |
 | 9. Repositorio | | | X | X | X | X | X | X | X | X | X | |
-| 10. Sustentación | | | | | | | | | | | | |
+| 10. Sustentación | | X | X | X | X | X | X | X | | | X | X |
 | 11. Depuración | | | X | X | X | X | X | X | | | | |
 
 ### 12.2 Errores de la IA que detectaste
@@ -1431,15 +1497,17 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 9. Repositorio | En el README solo dio los comandos de PowerShell para activar el entorno, aunque trabajo en CMD y PowerShell suele bloquear Activate.ps1 | Revisé las instrucciones de ejecución contra la forma en que trabajo | Pedí en el prompt 2 los comandos de CMD, con PowerShell como alternativa |
 | 9. Repositorio | El README decía "Python 3.12 o superior" sin haberlo probado | La propia IA lo advirtió en la autoverificación: la prueba en un entorno nuevo solo usó Python 3.14 | Agregué al README la versión de Python con la que se hizo la prueba |
 | 9. Repositorio | Al redactar la verificación del prompt 1, el asistente describió como "cifras distintas a las del informe" dos variaciones correctas (−17,1 % y −5,4 %) que simplemente no aparecen en el informe | El agente las recalculó con los totales anuales del informe | Corregí la redacción: son cifras que no aparecen en el informe |
+| 10. Sustentación | En la respuesta de práctica sobre filas repetidas afirmó que "son hechos distintos", algo que no se puede saber sin un identificador por caso | Revisé la respuesta contra lo que se sabe de la fuente | La reformulé: no puedo saber si son duplicados, por eso los traté como registros distintos del mismo día |
 
 ### 12.3 Reflexión final
 
-Responde en un párrafo cada pregunta:
+1. La IA me ayudó más en el análisis bivariado, la visualización y el informe (apartados 5, 6 y 8). En el análisis y las figuras escribió el código de tablas y gráficos a partir de las columnas y tipos reales que le di, y yo me concentré en ejecutarlo y revisar cada salida. En el informe organizó los 10 apartados a partir del notebook e indicó de dónde salía cada uno, lo que me facilitó comprobar las cifras. Además, en los prompts de autoverificación encontró problemas en sus propias respuestas, como siete frases del informe que hablaban de "delitos" en lugar de casos registrados o que sonaban causales.
 
-1. ¿En qué apartados te ayudó más la IA y por qué?
-2. ¿Qué técnica de prompting te dio mejores resultados? Da un ejemplo de cómo cambió la respuesta al aplicarla.
-3. ¿Qué decisiones del proyecto tomaste tú y no la IA?
-4. ¿Qué aprendiste sobre la forma de pedirle cosas a un asistente de IA?
+2. La técnica que mejores resultados me dio fue la autoverificación, combinada con delimitadores y restricciones. En los hallazgos (apartado 7), la primera respuesta afirmaba que "los totales anuales no dependen de uno o dos meses", algo que no se había calculado, y omitía el hallazgo de comunas, que agregué ampliando el límite de palabras. Con el prompt de autoverificación, la IA reemplazó esa frase por una advertencia sobre el año base 2020 y detectó que el título "Extorsión creció todos los años" exageraba, porque en 2021 la variación fue de +0,3 %; quedó como "Extorsión no tuvo ninguna caída anual". También noté la diferencia entre un prompt zero-shot y uno estructurado: sin contexto, la IA supuso que la columna `casos` podía venir como texto; con las columnas y tipos reales, el código fue correcto desde el principio.
+
+3. Las decisiones principales del proyecto fueron mías: la pregunta analítica y las subpreguntas, el periodo 2020–2025, usar el Ministerio de Defensa como fuente principal y MEData solo para las comunas, sin mezclar las dos fuentes, y mantener un análisis descriptivo que habla de casos registrados y no afirma causas. También decidí qué respuestas de la IA aceptar y cuáles no: no cité como comprobada la revisión de colores de la figura 6 que no pude repetir, completé la fila de la EV08 con la información de mi entrega, elegí la estructura de la presentación y revisé que los criterios del análisis (umbral de 30 casos, regla 1,5 × RIC y Spearman) tuvieran sentido con mis datos antes de usarlos.
+
+4. Aprendí que la calidad de la respuesta depende de lo que le doy a la IA: rol, contexto con datos reales, delimitadores para separar las partes del prompt, restricciones claras y el formato de salida que necesito. Pedirle que escriba [VERIFICAR] en lugar de inventar un dato evitó referencias y cifras falsas. También aprendí que la IA puede afirmar con seguridad algo que no calculó, por eso la verificación es mi responsabilidad: ejecutar el código, comparar cada cifra con el notebook y abrir cada enlace. Por último, aprendí a usar una conversación nueva cuando quiero una respuesta sin contexto previo y a dividir los prompts muy largos.
 
 ### 12.4 Conversaciones completas (opcional)
 
@@ -1455,13 +1523,14 @@ Responde en un párrafo cada pregunta:
 | 7. Hallazgos | `docs/ai_conversations/momento6_hallazgos.md` |
 | 8. Informe | `docs/ai_conversations/momento7_informe.md` |
 | 9. Repositorio | `docs/ai_conversations/momento8_readme.md` |
+| 10. Sustentación | `docs/ai_conversations/momento9_sustentacion.md` |
 | 11. Depuración | `docs/ai_conversations/momento3_carga.md` |
 
 ### 12.5 Declaración de uso responsable
 
 Declaro que los prompts registrados en esta bitácora son los que usé realmente. Verifiqué el código, las cifras y las referencias generadas con IA, y puedo explicar cada parte del proyecto durante la sustentación.
 
-**Nombre del aprendiz:** ______________________ **Fecha:** ______________
+**Nombre del aprendiz:** Liliana Sofia Panesso Mendez **Fecha:** 5 de diciembre de 2026
 
 > En la lista de referencias del informe, cita el asistente de IA en formato APA 7.ª. Por ejemplo:
 > OpenAI. (2025). *ChatGPT* (versión del 15 de octubre) [Modelo de lenguaje de gran tamaño]. https://chat.openai.com
