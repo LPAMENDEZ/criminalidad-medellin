@@ -537,16 +537,59 @@ Escribe el código para calcular la media de la columna casos.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (modelo Claude Opus 5.5) |
+| Técnica(s) de prompting | Rol o persona, Contexto estructurado, Delimitadores, Restricciones, Formato de salida, Cadena de pensamiento (paso a paso) |
+| Objetivo del prompt | Obtener el código del análisis univariado de `conducta` (frecuencias) y de los casos mensuales por conducta (tendencia central, dispersión, cuartiles y coeficiente de variación), con una figura por variable |
+| Evidencia del resultado | Sección 4 de `notebooks/analytical_report.ipynb`; `reports/figures/crimes_total_by_type_2020_2025.png` y `reports/figures/monthly_cases_boxplot_by_type_2020_2025.png`; `docs/ai_conversations/momento4_univariado.md` |
 
 ```text
+<rol>
+Actúa como analista de datos senior y tutor de estadística descriptiva con Pandas y Matplotlib. Explicas de forma sencilla para una aprendiz del SENA.
+</rol>
 
+<contexto>
+Proyecto SENA de análisis descriptivo de delitos en Medellín (2020–2025), fuente Ministerio de Defensa Nacional.
+Pregunta analítica: ¿Cuáles son los delitos con mayor cantidad de casos registrados en Medellín y cómo ha variado su número de casos entre 2020 y 2025?
+Estoy en el análisis univariado del notebook notebooks/analytical_report.ipynb. Los datos ya están cargados en estas variables:
+- annual (42 × 6): anio int64, conducta str, casos int64, participacion_pct float64, variacion_anual_pct float64, ranking_anio int64. Una fila por año y conducta.
+- monthly (504 × 4): anio int64, mes int64, conducta str, casos int64. Una fila por año, mes y conducta (72 meses × 7 conductas, ya incluye los meses con 0 casos).
+- FIGURES = Path("../reports/figures"), carpeta donde se guardan las figuras.
+Conductas: Hurto a persona, Hurto de moto, Hurto a residencia, Hurto de carro, Extorsión, Homicidio, Hurto de semoviente.
+</contexto>
+
+<instruccion>
+Escribe el código del análisis univariado en celdas separadas:
+
+1. Variable cualitativa conducta:
+   a. Frecuencia absoluta y relativa (%) de casos por conducta en 2020–2025, sumando la columna casos de annual.
+   b. Explica por qué en annual no sirve value_counts() para contar casos, y muestra dónde sí sirve value_counts() y value_counts(normalize=True) como comprobación de la estructura.
+   c. Una gráfica adecuada para esta variable.
+
+2. Variable cuantitativa casos mensuales (monthly), calculada por conducta:
+   a. Media, mediana, desviación estándar, mínimo, máximo, rango, Q1, Q3 y rango intercuartílico.
+   b. El coeficiente de variación (desviación / media) para comparar la dispersión entre conductas con volúmenes distintos.
+   c. Una gráfica adecuada para ver la distribución de los casos mensuales. Ten en cuenta que Hurto a persona tiene muchísimos más casos que las demás conductas.
+
+3. Para cada gráfica: título, ejes con etiqueta y unidad en español, leyenda si aplica, y plt.savefig() en FIGURES con nombre de archivo en inglés.
+
+4. Después de cada bloque de código, explica paso a paso qué debo observar en la salida para interpretarla. No escribas la interpretación con cifras: yo te pasaré los resultados.
+</instruccion>
+
+<restricciones>
+- Usa solo pandas, matplotlib y, si es necesario, seaborn. No uses bucles for para los cálculos estadísticos: usa groupby y agg.
+- No modifiques annual ni monthly: usa copias o resultados nuevos.
+- No inventes cifras ni resultados: yo ejecutaré el código.
+- No modifiques ningún archivo del proyecto: entrégame el código para que yo lo pegue en el notebook.
+- No uses el archivo diario ni el de comunas.
+</restricciones>
+
+<formato>
+Para cada celda: un título corto, el bloque de código comentado y, debajo, una lista de máximo 5 viñetas con qué observar en la salida.
+Al final, una tabla con las figuras propuestas: Nombre del archivo, Tipo de gráfica, Variable, Por qué ese tipo de gráfica.
+</formato>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** La IA entregó el código en celdas separadas (tabla de frecuencias, uso de `value_counts()`, figura de barras, medidas por conducta, coeficiente de variación y figura de cajas) y una tabla con las figuras propuestas. Revisé el código antes de ejecutarlo: solo usa columnas existentes, no modifica `annual` ni `monthly` y no usa bucles `for` en los cálculos. Quité una línea sin uso (`for_ejes = None`) que la propia IA reconoció como error, y agregué `describe()`, que pide la guía, como comprobación: sus valores coinciden con la tabla de `agg()`. Todo se ejecutó sin errores: el total es de 208.675 casos, igual al de los momentos anteriores; el total anual coincide con el mensual (`True`); las frecuencias relativas suman 100 %, y `value_counts()` confirmó 6 filas por conducta en `annual`, 72 en `monthly` y 84 por año. Ajusté la etiqueta de la figura 1, que con un decimal mostraba Hurto de semoviente como "0,0 %"; con dos decimales queda "0,01 %". La guía de lectura de la IA anticipaba que una media mayor que la mediana indica meses altos, pero en Hurto a persona y Hurto de moto la media es menor que la mediana (2.121,49 frente a 2.169,5; 459,61 frente a 476,5) por meses bajos, así que las interpretaciones se basan en mis cifras y no en lo que anticipaba la IA. Redacté las interpretaciones con apoyo de un asistente de IA a partir de mis resultados y revisé cada cifra contra las salidas del notebook. Agregué una celda que identifica los meses atípicos con la misma regla del diagrama de caja (1,5 × RIC): abril de 2020 en Hurto a persona (501) y Hurto de carro (21), diciembre de 2020 en Extorsión (154) y diciembre de 2025 en Hurto de moto (156).
 
 ---
 
@@ -964,7 +1007,7 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 1. Planteamiento | | | X | X | X | X | X | | | X | X | |
 | 2. Diccionario de datos | | | X | X | X | X | X | | X | | X | |
 | 3. Carga y validación | | | X | X | X | X | X | X | | | | |
-| 4. Análisis univariado | X | | X | X | X | X | X | | | | | |
+| 4. Análisis univariado | X | | X | X | X | X | X | X | | | | |
 | 5. Análisis bivariado | | | | | | | | | | | | |
 | 6. Visualización | | | | | | | | | | | | |
 | 7. Hallazgos | | | | | | | | | | | | |
@@ -981,6 +1024,8 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 4. Análisis univariado (práctica) | Un primer intento del prompt zero-shot usó el PDF de EV09 adjunto y sugirió la columna `anio`, que el prompt no mencionaba | La respuesta nombraba una columna que yo no le había dado | Repetí el prompt en una conversación nueva sin archivos adjuntos |
 | 1. Planteamiento | La primera respuesta omitió el porcentaje sobre el total y su código agregaba una columna al DataFrame original | Comparé con lo planteado en la EV02 y con la restricción de no modificar datos | Prompt 2 de autoverificación; la versión corregida usa `assign()` |
 | 1, 2 y 3 | Varias respuestas empezaron con una línea en inglés aunque el prompt estaba en español | Lectura de la respuesta | Usé solo el contenido en español; no afectó los resultados |
+| 4. Análisis univariado | Dejó en el código de la figura 2 una línea sin uso (`for_ejes = None`) | La propia IA lo advirtió y lo confirmé al leer el código | Eliminé la línea antes de ejecutar |
+| 4. Análisis univariado | La etiqueta de la figura 1 redondeaba a un decimal y mostraba Hurto de semoviente como "0,0 %", como si no tuviera casos | Revisé la figura contra la tabla de frecuencias (0,01 %) | Cambié el redondeo a dos decimales |
 
 ### 12.3 Reflexión final
 
@@ -999,6 +1044,7 @@ Responde en un párrafo cada pregunta:
 | 2. Diccionario de datos | `docs/ai_conversations/momento2_diccionario.md` |
 | 3. Carga y validación | `docs/ai_conversations/momento3_carga.md` |
 | 4. Análisis univariado (ejercicio de práctica) | `docs/ai_conversations/momento1_zero_shot.md` |
+| 4. Análisis univariado | `docs/ai_conversations/momento4_univariado.md` |
 | 11. Depuración | `docs/ai_conversations/momento3_carga.md` |
 
 ### 12.5 Declaración de uso responsable
