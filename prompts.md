@@ -822,31 +822,112 @@ Revisé la figura c (monthly_person_vs_motorcycle_theft_scatter_2020_2025.png) e
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (modelo Claude Opus 5.5) |
+| Técnica(s) de prompting | Rol o persona, Contexto estructurado, Delimitadores, Few-shot, Restricciones, Formato de salida |
+| Objetivo del prompt | Redactar las respuestas a las subpreguntas, la respuesta a la pregunta analítica, los hallazgos (siguiendo un hallazgo de ejemplo), las recomendaciones y las limitaciones, usando solo mis resultados reales |
+| Evidencia del resultado | Sección 6 de `notebooks/analytical_report.ipynb`; `docs/ai_conversations/momento6_hallazgos.md` |
 
 ```text
+<rol>
+Actúa como analista de datos senior que redacta informes para tomadores de decisiones públicas. Escribes en lenguaje académico claro y sencillo.
+</rol>
 
+<contexto>
+Proyecto SENA de análisis DESCRIPTIVO de delitos en Medellín (2020–2025).
+Pregunta analítica: ¿Cuáles son los delitos con mayor cantidad de casos registrados en Medellín y cómo ha variado su número de casos entre 2020 y 2025?
+Subpreguntas:
+1. ¿Qué delitos tuvieron más casos en total y qué porcentaje del total representa cada uno?
+2. ¿Se mantiene cada año el mismo orden de los delitos con más casos?
+3. ¿Cómo cambió el número de casos de cada delito entre 2020 y 2025?
+4. ¿En qué años hubo los mayores aumentos o caídas de cada delito?
+5. Dentro de cada año, ¿los casos se reparten de forma pareja entre los meses o hay meses con picos?
+Fuente principal: Ministerio de Defensa Nacional (casos registrados, 2020–2025). Fuente complementaria: MEData, Alcaldía de Medellín (casos por comuna, 2020–2022). Las fuentes no se mezclan.
+</contexto>
+
+<resultados>
+Totales 2020–2025 (Ministerio de Defensa): 208.675 casos. Hurto a persona 152.747 (73,20 %); Hurto de moto 33.092 (15,86 %); Hurto a residencia 9.986 (4,79 %); Hurto de carro 5.906 (2,83 %); Extorsión 4.804 (2,30 %); Homicidio 2.116 (1,01 %); Hurto de semoviente 24 (0,01 %). Hurto a persona y Hurto de moto suman el 89,06 %.
+Ranking anual: los puestos 1 a 3 (Hurto a persona, Hurto de moto, Hurto a residencia), el 6 (Homicidio) y el 7 (Hurto de semoviente) no cambiaron en ningún año. Único cambio: en 2025 Extorsión pasó del 5.º al 4.º puesto (972 casos) y Hurto de carro del 4.º al 5.º (926).
+Total anual de las 7 conductas: 2020: 25.692; 2021: 32.071; 2022: 38.405; 2023: 43.059 (máximo); 2024: 35.683; 2025: 33.765. 2025 quedó 31,4 % por encima de 2020 y 21,6 % por debajo de 2023.
+Casos por año: Hurto a persona 17.776 / 23.703 / 28.733 / 32.439 / 25.172 / 24.924. Hurto de moto 4.274 / 4.780 / 5.949 / 6.493 / 6.522 / 5.074. Hurto a residencia 1.703 / 1.665 / 1.679 / 1.771 / 1.634 / 1.534. Extorsión 634 / 636 / 671 / 941 / 950 / 972. Hurto de carro 930 / 891 / 1.009 / 1.054 / 1.096 / 926. Homicidio 366 / 391 / 358 / 359 / 309 / 333. Hurto de semoviente 9 / 5 / 6 / 2 / 0 / 2.
+Cambio 2020 → 2025: Hurto a persona +40,2 % (+7.148); Hurto de moto +18,7 % (+800); Extorsión +53,3 % (+338); Hurto de carro −0,4 % (−4); Hurto a residencia −9,9 % (−169); Homicidio −9,0 % (−33); Hurto de semoviente: base baja, no se interpreta. 2020 fue el año con menos casos en Hurto a persona, Hurto de moto y Extorsión; frente a 2021, Hurto a persona en 2025 aumentó solo 5,2 %.
+Variación anual: mayores aumentos entre 2021 y 2023 (Hurto a persona +33,3 % en 2021; Hurto de moto +24,5 % en 2022; Hurto de carro +13,2 % en 2022; Extorsión +40,2 % en 2023). Mayores caídas en 2024 y 2025 (Hurto a persona −22,4 % en 2024; Homicidio −13,9 % y Hurto a residencia −7,7 % en 2024; Hurto de moto −22,2 % y Hurto de carro −15,5 % en 2025). Extorsión no tuvo ninguna caída anual (mínimo +0,3 % en 2021). Hurto de semoviente: todas sus variaciones son base baja (año anterior con menos de 30 casos).
+Casos mensuales: el mes pico concentra entre el 9 % y el 14 % de los casos del año en la mayoría de las conductas (reparto parejo = 8,3 %). Extorsión tiene un índice mensual que sube de enero (67,4) a diciembre (145,4) y meses pico de 24,3 % (2020) y 19,5 % (2022), posiblemente influido por su crecimiento entre años. Abril de 2020 fue el mes con menos casos en 6 de las 7 conductas. Diciembre fue el mes con menos casos de Hurto de moto en 2023–2025 y de Hurto de carro y Hurto a residencia en 2024–2025.
+Meses atípicos (regla 1,5 × RIC): abril de 2020 en Hurto a persona (501) y Hurto de carro (21); diciembre de 2020 en Extorsión (154); diciembre de 2025 en Hurto de moto (156).
+Medidas de casos mensuales: Hurto a persona media 2.121,49, mediana 2.169,5; Hurto de moto media 459,61, mediana 476,5. Coeficiente de variación más alto (sin Hurto de semoviente): Extorsión 43,82 %; más bajo: Hurto a residencia 17,99 %.
+Correlación de Spearman entre casos mensuales: Hurto a persona–Hurto de moto 0,49; Hurto de carro–Hurto de moto 0,39; Extorsión–Hurto a persona 0,35; los demás pares por debajo de 0,3; Homicidio entre −0,15 y 0,13 con todas. Parte de la correlación se debe a que varias conductas subieron juntas entre 2020 y 2023.
+Comunas (MEData, 2020–2022): 132.417 casos; 137 sin comuna (0,10 %). Comunas 95,87 %, corregimientos 4,02 %. Comuna 10: 30.585 casos (23,10 %); las comunas 10, 11, 14 y 16 suman el 53,03 %. En la comuna 10, Hurto a persona es el 89,9 % de sus casos.
+Calidad y limitaciones conocidas: los datos son casos denunciados (hay subregistro). Las cifras del Ministerio y de la Alcaldía no coinciden (en Hurto a residencia 2020 el Ministerio registra 58,6 % menos casos). El archivo por comuna llega solo a noviembre de 2023 y casi todos sus 5.762 casos sin comuna son de 2023. No hay datos de población, así que no se calcularon tasas. La tasa nacional de homicidios del Banco Mundial llega solo a 2023. Los datos del Ministerio se descargaron el 2 de diciembre de 2026.
+</resultados>
+
+<ejemplo>
+**Hallazgo 1. Dos delitos concentran casi 9 de cada 10 casos registrados.**
+- **Qué se encontró:** Hurto a persona y Hurto de moto suman el 89,06 % de los casos registrados entre 2020 y 2025.
+- **Evidencia:** 152.747 casos de Hurto a persona (73,20 %) y 33.092 de Hurto de moto (15,86 %), de un total de 208.675 (tabla de frecuencias de la sección 4.1 y figura 1).
+- **Qué implica:** los cambios en estas dos conductas definen casi por completo la evolución del total de casos registrados en Medellín, así que cualquier lectura del total debe empezar por ellas.
+</ejemplo>
+
+<instruccion>
+Redacta, en Markdown, la sección "6. Hallazgos, respuesta a la pregunta y recomendaciones" del notebook, con estas partes:
+6.1 Respuestas a las subpreguntas: una respuesta de 1 a 3 frases por cada una de las 5 subpreguntas, con cifras.
+6.2 Respuesta a la pregunta analítica: un solo párrafo que responda las dos partes de la pregunta (cuáles delitos y cómo variaron), con valores, porcentajes y comparaciones.
+6.3 Hallazgos clave: entre 3 y 5 hallazgos en total, con el mismo formato exacto del <ejemplo> (puedes conservar el hallazgo 1 del ejemplo y redactar los demás).
+6.4 Recomendaciones: al menos 3. Cada una debe indicar de qué hallazgo se deriva. Como el análisis es descriptivo, las recomendaciones deben tratar sobre cómo usar esta información, cómo hacer seguimiento a los datos o cómo mejorar el análisis; no propongas políticas o acciones para reducir delitos como si los datos demostraran su efecto.
+6.5 Limitaciones y próximos pasos: lista de limitaciones (cobertura, período, calidad de los datos, sesgos, variables faltantes) y al menos 3 próximos pasos.
+</instruccion>
+
+<restricciones>
+- Usa solo las cifras que aparecen en <resultados>. No calcules cifras nuevas ni inventes ninguna.
+- No afirmes causas: los datos muestran cambios y asociaciones, no explican por qué ocurrieron. Si mencionas un posible contexto, preséntalo como hipótesis.
+- No digas que la criminalidad aumentó o disminuyó: habla de casos registrados.
+- No mezcles en una misma comparación cifras del Ministerio de Defensa con cifras de MEData.
+- Distingue los resultados de las interpretaciones.
+- No modifiques ningún archivo: entrégame el texto para pegarlo en el notebook.
+</restricciones>
+
+<formato>
+Markdown con encabezados "## 6. Hallazgos, respuesta a la pregunta y recomendaciones" y "### 6.1" a "### 6.5". Cifras en formato colombiano (punto de miles y coma decimal). Extensión total máxima: 900 palabras.
+</formato>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** La IA redactó la sección con el formato del hallazgo de ejemplo y usó solo cifras de `<resultados>`; revisé cada cifra contra las salidas del notebook (208.675, 89,06 %, 43.059, +53,3 %, entre otras). La pandemia aparece solo como hipótesis y las recomendaciones tratan sobre el uso y la verificación de la información, no sobre políticas. Encontré tres problemas que corregí con el prompt 2: (1) el hallazgo 4 afirmaba que "los totales anuales no dependen de uno o dos meses", algo que no calculé y que choca con el efecto de abril de 2020 sobre el año base; (2) omitió el hallazgo de comunas para cumplir el límite de 900 palabras que yo había puesto, y con eso quedaba fuera el análisis por segmentos; (3) en la subpregunta 3 hablaba de delitos y no de casos registrados, sin la precaución sobre 2020 como año base. Descarté la nota inicial "Escrito para…", que no es parte del texto.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (modelo Claude Opus 5.5) |
+| Técnica(s) de prompting | Autoverificación o crítica, Refinamiento iterativo, Delimitadores, Restricciones, Formato de salida |
+| Objetivo del prompt | Que la IA comprobara el origen de cada cifra, detectara afirmaciones sin respaldo o causales y entregara la sección corregida con el hallazgo de comunas |
+| Evidencia del resultado | Sección 6 de `notebooks/analytical_report.ipynb`; `docs/ai_conversations/momento6_hallazgos.md` |
 
 ```text
+<instruccion>
+Revisa la sección 6 que redactaste, en dos partes.
 
+Parte A. Autoverificación (muéstramela antes del texto corregido):
+1. Haz una tabla con cada cifra que usaste y la frase exacta de <resultados> de donde sale. Marca cualquier cifra que no esté en <resultados>.
+2. Señala cualquier frase que afirme algo que los resultados no muestran o que suene a causa. Revisa en especial esta frase del hallazgo 4: "los totales anuales no dependen de uno o dos meses". Abril de 2020 tuvo 501 casos de Hurto a persona, frente a una media mensual de 2.121,49, y 2020 fue el año con menos casos: ¿esa frase se sostiene?
+
+Parte B. Texto corregido de toda la sección 6, con estos cambios:
+1. Corrige o elimina las frases que encontraste en la Parte A.
+2. Agrega el hallazgo 5 sobre las comunas (MEData, 2020–2022), con el mismo formato del <ejemplo>, y una recomendación que se derive de él. Deja claro que son totales absolutos de otra fuente, sin ajustar por población.
+3. En la respuesta a la subpregunta 3, habla de "casos registrados" y agrega en una frase la precaución sobre 2020 como año base.
+4. Puedes usar hasta 1.100 palabras en total.
+</instruccion>
+
+<restricciones>
+- Mantén las mismas restricciones del mensaje anterior: solo cifras de <resultados>, sin causas, hablando de casos registrados y sin mezclar fuentes en una misma comparación.
+- No agregues ninguna nota antes del encabezado "## 6.": entrega solo el Markdown de la sección.
+- No modifiques ningún archivo.
+</restricciones>
+
+<formato>
+1. Parte A: la tabla de cifras (Cifra | Frase de <resultados>) y la lista de frases problemáticas con su corrección.
+2. Parte B: el Markdown completo y corregido de la sección 6.
+</formato>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** La tabla de autoverificación relacionó cada cifra con su frase en `<resultados>`. Las únicas expresiones sin respaldo directo eran "casi 9 de cada 10", un redondeo del 89,06 % que venía de mi propio ejemplo, y las referencias a secciones y figuras, que comprobé en el notebook. La IA confirmó que la frase del hallazgo 4 no se sostenía y la reemplazó por una advertencia sobre el año base. Además corrigió por su cuenta el título "Extorsión creció todos los años", que exageraba porque en 2021 la variación fue de +0,3 %, la frase "La excepción es Extorsión" y la afirmación de que los datos "pueden actualizarse". Agregó el hallazgo 5 de comunas con su recomendación, aclarando que son totales absolutos de MEData sin ajustar por población. Al llevar el texto al notebook hice dos ajustes: en la respuesta a la pregunta analítica cambié "bajaron" por "registraron menos casos que en 2020", y recuperé la limitación sobre las correlaciones, que la IA había quitado por extensión. La sección quedó con 5 hallazgos y 5 recomendaciones.
 
 **Prompt 3:**
 
@@ -1129,7 +1210,7 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 4. Análisis univariado | X | | X | X | X | X | X | X | | | | |
 | 5. Análisis bivariado | | | X | X | X | X | X | X | X | | | |
 | 6. Visualización | | | X | X | X | X | X | | | X | | X |
-| 7. Hallazgos | | | | | | | | | | | | |
+| 7. Hallazgos | | X | X | X | X | X | X | | | X | X | |
 | 8. Informe | | | | | | | | | | | | |
 | 9. Repositorio | | | | | | | | | | | | |
 | 10. Sustentación | | | | | | | | | | | | |
@@ -1147,6 +1228,9 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 4. Análisis univariado | La etiqueta de la figura 1 redondeaba a un decimal y mostraba Hurto de semoviente como "0,0 %", como si no tuviera casos | Revisé la figura contra la tabla de frecuencias (0,01 %) | Cambié el redondeo a dos decimales |
 | 6. Visualización | En la figura 5 usó 6 tonos de azul que casi no se distinguían y dejó la leyenda dentro del área de datos | Revisé la imagen generada | Prompt 2 de refinamiento: paleta viridis, leyenda a la derecha y meses atípicos etiquetados |
 | 6. Visualización | Afirmó haber comprobado con un validador que los colores de la figura 6 se distinguen con daltonismo, algo que no pude verificar | La respuesta no mostraba el resultado de esa comprobación y no podía repetirla desde el notebook | No lo cité como comprobado; cada barra lleva su valor escrito, así que el color no es la única forma de leer la figura |
+| 7. Hallazgos | En el hallazgo 4 afirmó que "los totales anuales no dependen de uno o dos meses", algo que no se calculó | Lo contrasté con abril de 2020 (501 casos frente a una media de 2.121,49) en el año base | Prompt 2 de autoverificación: la frase se reemplazó por una advertencia sobre el año base |
+| 7. Hallazgos | Omitió el hallazgo de comunas para cumplir el límite de palabras | Noté que faltaba el análisis por segmentos que pide la guía | Amplié el límite y pedí el hallazgo 5 con su recomendación |
+| 7. Hallazgos | Tituló un hallazgo "Extorsión creció todos los años", aunque en 2021 la variación fue de +0,3 % | La propia IA lo detectó en la autoverificación | El título quedó "Extorsión no tuvo ninguna caída anual" |
 
 ### 12.3 Reflexión final
 
@@ -1168,6 +1252,7 @@ Responde en un párrafo cada pregunta:
 | 4. Análisis univariado | `docs/ai_conversations/momento4_univariado.md` |
 | 5. Análisis bivariado | `docs/ai_conversations/momento5_bivariado.md` |
 | 6. Visualización | `docs/ai_conversations/momento5_bivariado.md` |
+| 7. Hallazgos | `docs/ai_conversations/momento6_hallazgos.md` |
 | 11. Depuración | `docs/ai_conversations/momento3_carga.md` |
 
 ### 12.5 Declaración de uso responsable
