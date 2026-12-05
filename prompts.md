@@ -1115,31 +1115,116 @@ Ministerio de Defensa Nacional. (2026f). Hurto personas [Conjunto de datos]. Dat
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (modelo Claude Opus 5.5) |
+| Técnica(s) de prompting | Rol o persona, Contexto estructurado, Delimitadores, Descomposición o encadenamiento (usa los resultados del informe), Restricciones, Formato de salida |
+| Objetivo del prompt | Reescribir el README con la descripción, los resultados, las fuentes, la estructura del repositorio, las instrucciones de ejecución, el uso de IA y las evidencias del SENA, usando solo cifras del informe |
+| Evidencia del resultado | `README.md`; `docs/ai_conversations/momento8_readme.md` |
 
 ```text
+<rol>
+Actúa como analista de datos que documenta repositorios de GitHub para proyectos académicos. Escribes en español claro, sin adornos y sin inventar información.
+</rol>
 
+<contexto>
+Proyecto final del SENA (evidencia GA1-220501094-01-AA1-EV09). Repositorio: https://github.com/LPAMENDEZ/criminalidad-medellin
+Pregunta analítica: ¿Cuáles son los delitos con mayor cantidad de casos registrados en Medellín y cómo ha variado su número de casos entre 2020 y 2025?
+El README.md actual viene de las evidencias anteriores (EV06 a EV08). Tiene la tabla de fuentes con sus URL y la fecha de descarga, pero no tiene los resultados ni las instrucciones del proyecto final. El informe completo está en reports/analytical_report.md y reports/analytical_report.pdf.
+</contexto>
+
+<resultados>
+- Total 2020–2025 (Ministerio de Defensa): 208.675 casos registrados.
+- Hurto a persona: 152.747 casos (73,20 %). Hurto de motocicleta: 33.092 (15,86 %). Juntos suman 89,06 %.
+- Totales por año: 25.692 (2020), 32.071 (2021), 38.405 (2022), 43.059 (2023), 35.683 (2024), 33.765 (2025).
+- Variación 2020→2025: hurto a persona +40,2 % (solo +5,2 % frente a 2021, porque 2020 es un año base atípico); hurto de motocicleta +18,7 %; extorsión +53,3 %, sin ninguna caída anual.
+- Comunas 2020–2022 (MEData, fuente aparte que no se mezcla con la del Ministerio): 132.417 casos; la comuna 10 concentra 30.585 (23,10 %); las comunas 10, 11, 14 y 16 suman 53,03 %.
+- El análisis es descriptivo: habla de casos registrados y no afirma causas.
+</resultados>
+
+<instruccion>
+1. Lee el README.md actual, requirements.txt, prompts.md y la estructura de carpetas del repositorio (sin entrar en .venv ni en .git).
+2. Reescribe README.md con estas secciones, en este orden:
+   a. Título y descripción del proyecto (máximo 5 líneas), con la pregunta analítica.
+   b. Resultados principales: 4 o 5 viñetas tomadas de <resultados> y 2 figuras enlazadas con ruta relativa: reports/figures/crimes_total_by_type_2020_2025.png y reports/figures/crimes_annual_trend_by_type_2020_2025.png. Enlace al informe en Markdown y en PDF.
+   c. Fuentes de datos: conserva la tabla de fuentes del README actual sin cambiar sus URL ni la fecha de descarga.
+   d. Estructura del repositorio, como árbol de carpetas con una línea de descripción por carpeta o archivo importante.
+   e. Cómo ejecutar el proyecto en Windows: crear el entorno virtual, instalar requirements.txt, abrir JupyterLab y el orden en que se ejecutan los notebooks.
+   f. Uso de inteligencia artificial: una o dos líneas y el enlace a prompts.md.
+   g. Evidencias del SENA: qué entrega cubre cada evidencia (EV06, EV07, EV08 y EV09), tomando la información del README actual.
+   h. Autora: Liliana Sofia Panesso Mendez, ficha 3223873.
+3. Guarda el archivo y muéstrame el README completo.
+</instruccion>
+
+<restricciones>
+- Usa solo las cifras de <resultados> y la información que encuentres en el repositorio. Si falta un dato, escribe [VERIFICAR] en lugar de inventarlo.
+- Números en formato colombiano (punto para miles, coma para decimales).
+- No uses palabras causales como "debido a", "causó" o "provocó".
+- Verifica que existan todas las rutas que escribas en el README.
+- No modifiques ningún archivo aparte de README.md. No hagas commit.
+</restricciones>
+
+<formato>
+README en Markdown con títulos ##. Al final de tu respuesta, una lista de las marcas [VERIFICAR] que dejaste y de las rutas que comprobaste.
+</formato>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** La IA leyó el README anterior, requirements.txt, prompts.md y la estructura del repositorio, y reescribió README.md con las 8 secciones pedidas. Revisé el README completo. Las cifras coinciden con las del informe y el notebook, y la IA comprobó que existen todas las rutas y que las URL y la fecha de descarga no cambiaron. La IA hizo tres cambios por su cuenta y los acepté: usó "hurto de moto", que es el nombre de la conducta en los datos y en las figuras; corrigió la referencia a la sección 4.4 para que apunte a notebooks/data_preparation.ipynb, y quitó secciones del README anterior (transformaciones, datasets procesados, limitaciones y resultados anteriores), que incluían cifras que no aparecen en el informe: las variaciones del total en 2024 y 2025 (−17,1 % y −5,4 %). El resto de ese contenido sigue en el informe y en el notebook de preparación. Dejó una marca [VERIFICAR] en la fila de EV08 porque ningún archivo del repositorio la menciona; la corregí en el prompt 2 con la información de mi entrega. También advirtió una posible confusión con el código EV09; lo confirmé con la guía: EV09 es el proyecto final. Noté que las instrucciones de ejecución solo traían PowerShell y pedí agregar CMD en el prompt 2.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (modelo Claude Opus 5.5) |
+| Técnica(s) de prompting | Rol o persona, Contexto estructurado, Delimitadores, Restricciones, Formato de salida, Paso a paso, Refinamiento iterativo, Autoverificación |
+| Objetivo del prompt | Corregir la fila de EV08 y las instrucciones para CMD, probar requirements.txt en un entorno nuevo y verificar que las cifras, rutas, comandos y versiones del README sean correctos |
+| Evidencia del resultado | `README.md`; prueba de instalación y ejecución en un entorno temporal; `docs/ai_conversations/momento8_readme.md` |
 
 ```text
+<rol>
+Actúa como revisor técnico de repositorios de análisis de datos. Tu trabajo es comprobar, no suponer: cada afirmación de tu respuesta debe venir de un comando que ejecutaste.
+</rol>
 
+<contexto>
+Proyecto: C:\Users\panes\criminalidad-medellin, rama feature/analytical-report.
+En el prompt anterior reescribiste README.md (aún sin commit). Ahora hay que corregir dos puntos y comprobar que cualquier persona pueda ejecutar el proyecto siguiendo el README.
+Trabajo en Windows con CMD, no con PowerShell.
+</contexto>
+
+<correcciones>
+1. Fila de EV08 en la tabla "Evidencias del SENA":
+   | GA1-220501094-01-AA1-EV08 | Tipos de variables y gráficas | Documento PDF entregado aparte (no está en el repositorio) |
+2. En "Cómo ejecutar el proyecto en Windows", agrega los comandos para CMD (activación con .venv\Scripts\activate.bat) y deja los de PowerShell como alternativa, con una nota de que si PowerShell bloquea Activate.ps1 se puede usar CMD.
+</correcciones>
+
+<instruccion>
+Paso 1. Aplica las <correcciones> en README.md.
+Paso 2. Prueba requirements.txt en un entorno nuevo, fuera del proyecto:
+   a. Crea un entorno virtual temporal en %TEMP%\test_criminalidad con py -m venv.
+   b. Instala requirements.txt en ese entorno y muéstrame las últimas líneas de la salida.
+   c. Con ese entorno, ejecuta notebooks/analytical_report.ipynb con jupyter nbconvert --to notebook --execute, guardando el resultado en %TEMP%\test_criminalidad\salida.ipynb (no sobrescribas el notebook del proyecto).
+   d. Dime si terminó sin errores y cuántas celdas de código se ejecutaron.
+   e. Borra la carpeta %TEMP%\test_criminalidad.
+Paso 3. Autoverificación del README. Revisa y responde Sí o No, con la prueba:
+   a. ¿Cada cifra del README aparece igual en reports/analytical_report.md?
+   b. ¿Existen todas las rutas y enlaces relativos?
+   c. ¿Los comandos de ejecución coinciden con los que funcionaron en el Paso 2?
+   d. ¿Las versiones nombradas (pandas, Matplotlib, Seaborn, JupyterLab) coinciden con requirements.txt?
+   e. ¿Queda alguna marca [VERIFICAR]?
+   Si algo da No, corrígelo en README.md y dime qué cambiaste.
+Paso 4. Muéstrame git status y la sección "Cómo ejecutar el proyecto en Windows" y la tabla de evidencias como quedaron.
+</instruccion>
+
+<restricciones>
+- No ejecutes data_quality.ipynb ni data_preparation.ipynb, y no modifiques data/, notebooks/ ni reports/.
+- No modifiques ningún archivo aparte de README.md. No hagas commit.
+- Si necesitas instalar algo fuera de requirements.txt, o si algo falla, detente y muéstrame el error completo.
+</restricciones>
+
+<formato>
+Una sección por paso. En el Paso 3, una tabla con las columnas: Revisión | Resultado | Prueba.
+</formato>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** La IA aplicó las dos correcciones: la fila de EV08 y los comandos de CMD, con PowerShell como alternativa. Probó requirements.txt en un entorno virtual nuevo, fuera del proyecto, con Python 3.14.0: la instalación terminó sin errores, pip check no encontró dependencias rotas y notebooks/analytical_report.ipynb se ejecutó completo con nbconvert (29 de 29 celdas de código, sin errores) sin sobrescribir el notebook del proyecto. Las 6 figuras que el notebook vuelve a guardar son idénticas byte a byte a las del repositorio. Después borró el entorno temporal. En la autoverificación confirmó que las cifras del README están en el informe, que existen todas las rutas, que las versiones coinciden con requirements.txt y que no quedan marcas [VERIFICAR]. Advirtió que no probó git clone, jupyter lab ni los notebooks de EV06 y EV07, y que el README dice "Python 3.12 o superior" aunque solo se probó con la 3.14; por eso agregué al README la versión con la que se hizo la prueba. Al pegar el prompt, la sección de restricciones llegó cortada; la IA lo advirtió y aun así cumplió las restricciones: solo modificó README.md y no hizo commit.
 
 **Prompt 3:**
 
@@ -1322,7 +1407,7 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 6. Visualización | | | X | X | X | X | X | | | X | | X |
 | 7. Hallazgos | | X | X | X | X | X | X | | | X | X | |
 | 8. Informe | | | X | X | X | X | X | | X | X | X | |
-| 9. Repositorio | | | | | | | | | | | | |
+| 9. Repositorio | | | X | X | X | X | X | X | X | X | X | |
 | 10. Sustentación | | | | | | | | | | | | |
 | 11. Depuración | | | X | X | X | X | X | X | | | | |
 
@@ -1343,6 +1428,9 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 7. Hallazgos | Tituló un hallazgo "Extorsión creció todos los años", aunque en 2021 la variación fue de +0,3 % | La propia IA lo detectó en la autoverificación | El título quedó "Extorsión no tuvo ninguna caída anual" |
 | 8. Informe | Usó "delitos" en lugar de "casos registrados" y frases que sonaban causales, como "parte de esta relación se debe al tiempo" | La propia IA las detectó en la autoverificación del prompt 2 | Se reescribieron las 7 frases |
 | 8. Informe | Escribió una cita del Banco Mundial sin formato APA: "(Banco Mundial, VC.IHR.PSRC.P5)" | Cruce de citas y referencias del prompt 2 | Quedó "indicador VC.IHR.PSRC.P5 (Banco Mundial, s. f.)" |
+| 9. Repositorio | En el README solo dio los comandos de PowerShell para activar el entorno, aunque trabajo en CMD y PowerShell suele bloquear Activate.ps1 | Revisé las instrucciones de ejecución contra la forma en que trabajo | Pedí en el prompt 2 los comandos de CMD, con PowerShell como alternativa |
+| 9. Repositorio | El README decía "Python 3.12 o superior" sin haberlo probado | La propia IA lo advirtió en la autoverificación: la prueba en un entorno nuevo solo usó Python 3.14 | Agregué al README la versión de Python con la que se hizo la prueba |
+| 9. Repositorio | Al redactar la verificación del prompt 1, el asistente describió como "cifras distintas a las del informe" dos variaciones correctas (−17,1 % y −5,4 %) que simplemente no aparecen en el informe | El agente las recalculó con los totales anuales del informe | Corregí la redacción: son cifras que no aparecen en el informe |
 
 ### 12.3 Reflexión final
 
@@ -1366,6 +1454,7 @@ Responde en un párrafo cada pregunta:
 | 6. Visualización | `docs/ai_conversations/momento5_bivariado.md` |
 | 7. Hallazgos | `docs/ai_conversations/momento6_hallazgos.md` |
 | 8. Informe | `docs/ai_conversations/momento7_informe.md` |
+| 9. Repositorio | `docs/ai_conversations/momento8_readme.md` |
 | 11. Depuración | `docs/ai_conversations/momento3_carga.md` |
 
 ### 12.5 Declaración de uso responsable
