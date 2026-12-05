@@ -1,6 +1,6 @@
 # Momento 1 – Ejercicio zero-shot y prompt mejorado
 
-**Asistente:** [asistente y modelo]
+**Asistente:** Claude Code (modelo Claude Opus 5.5)
 **Fecha:** 5 de diciembre de 2026
 **Apartado de la bitácora:** 4 (Análisis univariado), prompts 1 y 2
 
