@@ -1,17 +1,24 @@
-# Criminalidad en Medellín: delitos más frecuentes y su variación
+# Delitos más frecuentes en Medellín y su variación (2020–2025)
 
-Proyecto de análisis de datos sobre los delitos con más casos registrados en Medellín y su variación entre 2020 y 2025, desarrollado con Python y Pandas.
+Proyecto final de análisis de datos del SENA, desarrollado con Python, pandas, Matplotlib y Seaborn. Describe los casos registrados de siete conductas delictivas en Medellín entre 2020 y 2025, a partir de datos abiertos oficiales.
 
-**Aprendiz:** Liliana Sofia Panesso Mendez · Análisis y Desarrollo de Software, SENA
+**Pregunta analítica:** ¿Cuáles son los delitos con mayor cantidad de casos registrados en Medellín y cómo ha variado su número de casos entre 2020 y 2025?
 
-| Evidencia | Actividad | Entregables |
-|---|---|---|
-| GA1-220501094-01-AA1-EV06 | Diagnóstico de calidad de datos | `notebooks/data_quality.ipynb`, `reports/data_quality.md` |
-| GA1-220501094-01-AA1-EV07 | Preparación, limpieza y estructuración de datos | `notebooks/data_preparation.ipynb`, `data/processed/` |
+## Resultados principales
 
-## Pregunta analítica
+- Entre 2020 y 2025 el Ministerio de Defensa registró **208.675 casos** en Medellín. Hurto a persona (152.747 casos; 73,20 %) y hurto de moto (33.092; 15,86 %) suman el 89,06 %.
+- El total anual pasó de 25.692 casos en 2020 a 32.071 en 2021, 38.405 en 2022 y un máximo de 43.059 en 2023; después bajó a 35.683 en 2024 y 33.765 en 2025.
+- Entre 2020 y 2025, los casos registrados de hurto a persona aumentaron 40,2 %; frente a 2021, el aumento es de solo 5,2 % (2020 es un año base atípico). Los de hurto de moto aumentaron 18,7 %.
+- Extorsión aumentó 53,3 % entre 2020 y 2025 y no tuvo ninguna caída anual.
+- En los datos por comuna de MEData (2020–2022), una fuente aparte que no se mezcla con la del Ministerio, hay 132.417 casos: la comuna 10 concentra 30.585 (23,10 %) y las comunas 10, 11, 14 y 16 suman el 53,03 %.
 
-¿Cuáles son los delitos con mayor cantidad de casos registrados en Medellín y cómo ha variado su número de casos entre 2020 y 2025?
+El análisis es descriptivo: habla de casos registrados y no afirma causas.
+
+![Casos registrados por conducta en Medellín, 2020–2025](reports/figures/crimes_total_by_type_2020_2025.png)
+
+![Casos registrados por conducta y año en Medellín, 2020–2025](reports/figures/crimes_annual_trend_by_type_2020_2025.png)
+
+**Informe completo:** [Markdown](reports/analytical_report.md) · [PDF](reports/analytical_report.pdf)
 
 ## Fuentes de datos
 
@@ -42,7 +49,7 @@ https://www.datos.gov.co/resource/m8fd-ahd9.csv?$where=cod_muni='05001'&$order=f
 | `criminalidad_anio_mes.csv` | MEData, Alcaldía de Medellín. Licencia CC BY-SA 4.0. [CSV](http://medata.app.medellin.gov.co/sites/default/files/distribution/1-027-23-000306/consolidado_cantidad_casos_criminalidad_por_anio_mes.csv) · [Ficha](https://www.datos.gov.co/dataset/Consolidado-cantidad-de-casos-criminalidad-por-a-o/ha7m-7wwj) | Solo en el diagnóstico (EV06) |
 | `homicidios_banco_mundial.csv` | Banco Mundial, indicador VC.IHR.PSRC.P5 (homicidios intencionales por cada 100.000 habitantes). [Descarga (ZIP)](https://api.worldbank.org/v2/es/indicator/VC.IHR.PSRC.P5?downloadformat=csv) · [Indicador](https://datos.bancomundial.org/indicador/vc.ihr.psrc.p5) | Contexto nacional de homicidios |
 
-**Las fuentes no se mezclan en una misma serie:** los totales anuales de MEData y del Ministerio de Defensa difieren hasta en un 58,6 % en algunas conductas (ver la sección 4.4 del notebook). La serie 2020–2025 usa solo el Ministerio de Defensa.
+**Las fuentes no se mezclan en una misma serie:** los totales anuales de MEData y del Ministerio de Defensa difieren hasta en un 58,6 % en algunas conductas (ver la sección 4.4 de `notebooks/data_preparation.ipynb`). La serie 2020–2025 usa solo el Ministerio de Defensa.
 
 Todos los archivos de `data/raw/` se conservan sin modificaciones y son de tamaño reducido (menos de 3 MB cada uno).
 
@@ -50,29 +57,41 @@ Todos los archivos de `data/raw/` se conservan sin modificaciones y son de tama�
 
 ```
 criminalidad-medellin/
-├── README.md
-├── .gitignore
-├── requirements.txt
+├── README.md                         # este archivo
+├── requirements.txt                  # dependencias de Python con versiones fijas
+├── prompts.md                        # bitácora de uso de inteligencia artificial
 ├── data/
 │   ├── raw/                          # datasets originales, sin modificar
-│   └── processed/                    # datasets limpios y estructurados (EV07)
+│   └── processed/                    # 5 datasets limpios y estructurados (EV07)
 ├── notebooks/
 │   ├── data_quality.ipynb            # diagnóstico de calidad (EV06)
-│   └── data_preparation.ipynb        # limpieza, análisis y estructuración (EV07)
-└── reports/
-    └── data_quality.md               # informe técnico del diagnóstico (EV06)
+│   ├── data_preparation.ipynb        # limpieza, indicadores y estructuración (EV07)
+│   └── analytical_report.ipynb       # carga, validación, análisis y figuras del informe (EV09)
+├── reports/
+│   ├── data_quality.md               # informe técnico del diagnóstico (EV06)
+│   ├── analytical_report.md          # informe analítico (EV09)
+│   ├── analytical_report.pdf         # informe analítico en PDF (EV09)
+│   └── figures/                      # 6 figuras del informe analítico (PNG)
+└── docs/
+    └── ai_conversations/             # conversaciones con el asistente de IA, por momento
 ```
 
-## Requisitos
+## Cómo ejecutar el proyecto en Windows
 
-- Python 3.12 o superior
-- Git
+Requisitos: Python 3.12 o superior y Git. La instalación se probó en un entorno nuevo con Python 3.14. Las dependencias están en `requirements.txt` (pandas 3.1.1, Matplotlib 3.11.2, Seaborn 0.13.2 y JupyterLab 4.6.5, entre otras).
 
-Las dependencias están en `requirements.txt` (pandas 3.1.1 y JupyterLab 4.6.5, entre otras).
+En el símbolo del sistema (CMD):
 
-## Cómo ejecutar el proyecto
+```bat
+git clone https://github.com/LPAMENDEZ/criminalidad-medellin.git
+cd criminalidad-medellin
+py -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+jupyter lab
+```
 
-Comandos para Windows PowerShell:
+Alternativa en PowerShell (cambia solo la activación del entorno):
 
 ```powershell
 git clone https://github.com/LPAMENDEZ/criminalidad-medellin.git
@@ -83,80 +102,27 @@ python -m pip install -r requirements.txt
 jupyter lab
 ```
 
-En macOS o Linux, el entorno se activa con `source .venv/bin/activate`.
+Si PowerShell bloquea `Activate.ps1` por la política de ejecución de scripts, usa los comandos de CMD.
 
-En JupyterLab, abre los notebooks en este orden y ejecuta en cada uno **Run → Restart Kernel and Run All Cells**:
+En JupyterLab, abre los notebooks de la carpeta `notebooks/` en este orden y ejecuta en cada uno **Run → Restart Kernel and Run All Cells**:
 
-1. `notebooks/data_quality.ipynb`: diagnóstico de calidad.
-2. `notebooks/data_preparation.ipynb`: limpieza, análisis y estructuración. Al ejecutarlo se generan de nuevo los archivos de `data/processed/`.
+1. `data_quality.ipynb`: diagnóstico de calidad de los datos originales.
+2. `data_preparation.ipynb`: limpieza y estructuración; genera de nuevo los archivos de `data/processed/`.
+3. `analytical_report.ipynb`: análisis del informe; genera de nuevo las figuras de `reports/figures/`.
 
-También se puede ejecutar sin abrir JupyterLab:
+## Uso de inteligencia artificial
 
-```powershell
-jupyter nbconvert --to notebook --execute --inplace notebooks/data_preparation.ipynb
-```
+En cada apartado del proyecto se usó Claude Code (modelo Claude Opus 5.5) como asistente, y cada resultado se verificó contra las salidas de los notebooks. Los prompts, las técnicas, los errores detectados y las verificaciones están en [prompts.md](prompts.md), y las conversaciones en [docs/ai_conversations/](docs/ai_conversations/).
 
-## Transformaciones realizadas (EV07)
+## Evidencias del SENA
 
-### Limpieza y estandarización (Lección 2)
-
-- **Tipos de datos:** `fecha_hecho` (texto con hora 00:00) se convirtió a fecha y `cantidad` (texto) a entero. En MEData, `Codigo_comuna` pasó de texto a entero (`Int64`).
-- **Duplicados:** las filas idénticas (28.251 en Homicidio, Hurto a residencia y Extorsión) no se eliminaron, porque son hechos distintos ocurridos el mismo día y la fuente no tiene un identificador por caso. Se consolidaron sumando los casos por día y conducta, sin perder ningún caso.
-- **Valores faltantes:**
-  - Se eliminó la columna `tipo_delito` de Hurto a residencia, que estaba 100 % vacía.
-  - Los 27 nulos de `arma_medio` y `modalidad_presunta` en Homicidio se completaron con las etiquetas que ya usa la fuente (`No reportado` y `No reportada`).
-  - En MEData, `SIN DATO` se convirtió en un nulo real y no se imputó.
-- **Columnas constantes:** se eliminaron las columnas de ubicación (`cod_depto`, `departamento`, `cod_muni`, `municipio`), después de verificar que todos los registros son de Medellín.
-- **Estandarización:**
-  - Las categorías se escribieron con mayúscula inicial.
-  - Los códigos de comuna `1.0` se unificaron como `1`.
-  - Las conductas quedaron con los mismos nombres que usa MEData. Los hurtos de vehículos se separaron en Hurto de carro y Hurto de moto.
-- **Funciones y pipeline:** cada transformación es una función reutilizable. Las funciones se encadenan con `pipe()` y se validan con `assert` (filas, total de casos, nulos y tipos).
-
-### Filtrado, agrupación e indicadores (Lección 3)
-
-- Filtro del período 2020–2025 con `between()`. También se usan filtros con `isin()` y `query()`, y ordenamiento con `sort_values()` y `nlargest()`.
-- Resúmenes con `groupby()` y `agg()`, una tabla dinámica de conducta por año con `pivot_table()` y una categorización de la tendencia con `pd.cut()`.
-- Indicadores:
-  1. Total de casos y ranking por conducta.
-  2. Participación de cada conducta en el total.
-  3. Variación porcentual anual.
-  4. Variación acumulada 2020–2025, clasificada como Aumenta, Estable o Disminuye.
-
-### Combinación y estructuración (Lección 4)
-
-- `concat()` de los seis datasets del Ministerio de Defensa en una tabla única de casos por día y conducta.
-- `merge()` con una grilla de año, mes y conducta, para que los meses sin casos aparezcan con 0.
-- `merge()` con MEData para comparar fuentes, y con el Banco Mundial para una tabla de contexto de homicidios.
-- Validación de claves con `validate="one_to_one"` e `indicator=True`, y comprobación de que el total de casos coincide en las tablas diaria, mensual y anual.
-
-## Datasets procesados
-
-| Archivo en `data/processed/` | Filas | Contenido |
+| Evidencia | Actividad | Entregables |
 |---|---|---|
-| `crimes_daily_2020_2025.csv` | 11.617 | Casos por día y conducta (`fecha`, `anio`, `mes`, `conducta`, `casos`) |
-| `crimes_monthly_2020_2025.csv` | 504 | Casos por mes y conducta (72 meses × 7 conductas), con los meses sin casos en 0 |
-| `crimes_annual_indicators_2020_2025.csv` | 42 | Casos, participación, variación anual y ranking por año y conducta |
-| `crimes_by_comuna_2020_2023.csv` | 520 | Casos por comuna, año y conducta (MEData) |
-| `homicides_context_2020_2025.csv` | 6 | Homicidios en Medellín y tasa nacional de Colombia del Banco Mundial (hasta 2023) |
+| GA1-220501094-01-AA1-EV06 | Diagnóstico de calidad de datos | `notebooks/data_quality.ipynb`, `reports/data_quality.md` |
+| GA1-220501094-01-AA1-EV07 | Preparación, limpieza y estructuración de datos | `notebooks/data_preparation.ipynb`, `data/processed/` |
+| GA1-220501094-01-AA1-EV08 | Tipos de variables y gráficas | Documento PDF entregado aparte (no está en el repositorio) |
+| GA1-220501094-01-AA1-EV09 | Proyecto final: informe analítico de la idea de proyecto de ciencia de datos | `notebooks/analytical_report.ipynb`, `reports/analytical_report.md`, `reports/analytical_report.pdf`, `reports/figures/`, `prompts.md`, `docs/ai_conversations/` |
 
-Los archivos usan codificación UTF-8. Para leer la tabla diaria con la fecha como fecha: `pd.read_csv("data/processed/crimes_daily_2020_2025.csv", parse_dates=["fecha"])`.
+## Autora
 
-## Resultados principales
-
-- Entre 2020 y 2025 se registraron 208.675 casos de las siete conductas en Medellín. Los delitos con más casos fueron:
-  - el **hurto a persona** (152.747 casos, 73,2 %);
-  - el **hurto de moto** (33.092 casos, 15,9 %);
-  - el **hurto a residencia** (9.986 casos, 4,8 %).
-- El total de casos creció de 25.692 en 2020 a 43.059 en 2023, y bajó en 2024 (−17,1 %) y en 2025 (−5,4 %).
-- La **extorsión** es la única conducta que aumentó todos los años: tuvo 53,3 % más casos en 2025 que en 2020.
-- Homicidio, hurto de carro y hurto a residencia se mantuvieron estables (variación 2020–2025 entre −10 % y +10 %).
-
-El diagnóstico de calidad de EV06 se encuentra en el [informe técnico](reports/data_quality.md).
-
-## Limitaciones
-
-- Los datos corresponden a delitos denunciados y registrados: los casos no denunciados no aparecen.
-- Las fuentes pueden actualizar sus cifras después de la fecha de descarga.
-- El análisis por comuna solo cubre 2020–2023, y el 3,4 % de esos casos no tiene comuna registrada.
-- La tasa de homicidios del Banco Mundial es nacional y llega hasta 2023, por lo que se usa solo como contexto.
+Liliana Sofia Panesso Mendez · Ficha 3223873 · Análisis y Desarrollo de Software, SENA
