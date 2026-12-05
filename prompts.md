@@ -954,31 +954,141 @@ Parte B. Texto corregido de toda la sección 6, con estos cambios:
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (modelo Claude Opus 5.5) |
+| Técnica(s) de prompting | Rol o persona, Contexto estructurado, Delimitadores, Descomposición o encadenamiento, Restricciones, Formato de salida |
+| Objetivo del prompt | Que la IA indicara primero de qué sección del notebook saldría cada apartado y después escribiera el informe con los 10 apartados, usando solo cifras del notebook y referencias permitidas |
+| Evidencia del resultado | `reports/analytical_report.md` y `reports/analytical_report.pdf`; `docs/ai_conversations/momento7_informe.md` |
 
 ```text
+<rol>
+Actúa como analista de datos senior y asesor de redacción académica en normas APA 7.ª edición, en español.
+</rol>
 
+<contexto>
+Proyecto SENA, evidencia GA1-220501094-01-AA1-EV09: informe analítico del proyecto "Análisis de los delitos más frecuentes en Medellín y su variación a través del tiempo".
+Repositorio: C:\Users\panes\criminalidad-medellin (rama feature/analytical-report).
+Todo el análisis ya está hecho y ejecutado en notebooks/analytical_report.ipynb:
+- Sección 1: pregunta y subpreguntas.
+- Sección 2: diccionario de datos y verificación de calidad.
+- Sección 3: carga y validación.
+- Sección 4: análisis univariado (figuras 1 y 2).
+- Sección 5: análisis bivariado y por segmentos (figuras 3 a 6).
+- Sección 6: respuestas a las subpreguntas, respuesta a la pregunta, 5 hallazgos, 5 recomendaciones y limitaciones.
+Otros archivos que puedes leer: README.md (fuentes y período), reports/data_quality.md (diagnóstico de calidad, EV06 en este repositorio), notebooks/data_preparation.ipynb (preparación y limpieza, EV07) y prompts.md (bitácora de uso de IA).
+Las figuras están en reports/figures/ con estos nombres:
+Figura 1: crimes_total_by_type_2020_2025.png
+Figura 2: monthly_cases_boxplot_by_type_2020_2025.png
+Figura 3: crimes_annual_trend_by_type_2020_2025.png
+Figura 4: crimes_annual_change_heatmap_2021_2025.png
+Figura 5: monthly_person_vs_motorcycle_theft_scatter_2020_2025.png
+Figura 6: crimes_by_zone_2020_2022.png
+</contexto>
+
+<portada>
+Título: Análisis de los delitos más frecuentes en Medellín y su variación a través del tiempo (2020–2025)
+Subtítulo: Informe analítico – Evidencia GA1-220501094-01-AA1-EV09
+Aprendiz: Liliana Sofia Panesso Mendez
+Ficha: 3223873
+Programa de formación: Análisis y Desarrollo de Software
+Centro de Tecnología de la Manufactura Avanzada – SENA, Regional Antioquia
+Medellín, 5 de diciembre de 2026
+</portada>
+
+<referencias_permitidas>
+Alcaldía de Medellín. (2025). Consolidado cantidad de casos criminalidad en comunas por año [Conjunto de datos]. Datos Abiertos Colombia. https://www.datos.gov.co/dataset/Consolidado-cantidad-de-casos-criminalidad-en-comu/wtnd-h3vi
+Banco Mundial. (s. f.). Homicidios intencionales (por cada 100.000 personas) [Indicador VC.IHR.PSRC.P5]. https://datos.bancomundial.org/indicador/vc.ihr.psrc.p5
+Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science & Engineering, 9(3), 90–95. https://doi.org/10.1109/MCSE.2007.55
+Waskom, M. L. (2021). seaborn: Statistical data visualization. Journal of Open Source Software, 6(60), 3021. https://doi.org/10.21105/joss.03021
+The pandas development team. (2026). pandas (versión 3.1.1) [Software]. https://pandas.pydata.org
+Anthropic. (2026). Claude (versión Claude Opus 5.5) [Modelo de lenguaje de gran tamaño]. https://claude.ai
+Ministerio de Defensa Nacional: los 6 conjuntos de datos de Datos Abiertos Colombia que se usaron. Busca su título y su URL exactos en el README.md, en notebooks/data_preparation.ipynb o en otros archivos del repositorio.
+</referencias_permitidas>
+
+<instruccion>
+Trabaja en dos pasos encadenados:
+
+Paso 1. Lee el notebook y los archivos indicados y muéstrame una tabla con los 10 apartados del informe y, para cada uno, de qué sección del notebook o archivo vas a tomar el contenido.
+
+Paso 2. Escribe el informe en reports/analytical_report.md con estos 10 apartados:
+1. Portada (con los datos de <portada>).
+2. Resumen ejecutivo: máximo 250 palabras, con la pregunta, la respuesta, los hallazgos principales y las recomendaciones.
+3. Contexto y pregunta analítica: el problema, el propósito, la pregunta, las 5 subpreguntas y el tipo de análisis (descriptivo).
+4. Datos: fuentes y su confiabilidad, por qué no se mezclan, diccionario de datos (tabla) y resumen de la preparación y limpieza. Aclara en una frase que el diagnóstico de calidad que la guía llama EV05 corresponde a la EV06 de este repositorio.
+5. Metodología: herramientas (Python, pandas, Matplotlib, Seaborn, JupyterLab, Git), medidas estadísticas usadas, criterios de decisión (umbral de base baja de 30 casos, regla 1,5 × RIC, Spearman) y un párrafo sobre cómo se usó la IA y cómo se verificó, remitiendo a prompts.md.
+6. Resultados: análisis univariado y bivariado con las 6 figuras numeradas. Cada figura en formato APA 7: "**Figura N**" en una línea, el título en cursiva en la siguiente, la imagen con ruta relativa (figures/nombre.png) y una "*Nota.*" con la fuente. Después de cada figura, su interpretación.
+7. Respuesta a la pregunta analítica y hallazgos clave.
+8. Recomendaciones.
+9. Limitaciones y próximos pasos.
+10. Referencias en APA 7, en orden alfabético.
+</instruccion>
+
+<restricciones>
+- Usa solo cifras que aparezcan en las salidas o en el texto del notebook. No calcules cifras nuevas ni inventes ninguna.
+- Usa solo las referencias de <referencias_permitidas>. Si no encuentras el título o la URL exacta de un conjunto del Ministerio de Defensa en el repositorio, escribe la referencia con [VERIFICAR] en lugar del dato que falta. No inventes títulos, autores, años ni URL.
+- No afirmes causas; habla de casos registrados.
+- No mezcles en una misma comparación cifras del Ministerio de Defensa con cifras de MEData.
+- Cifras en formato colombiano (punto de miles y coma decimal).
+- Crea o modifica solo reports/analytical_report.md. No hagas git add, commit ni push.
+</restricciones>
+
+<formato>
+Primero la tabla del Paso 1. Después confirma que creaste el archivo, di cuántas palabras tiene el resumen ejecutivo y lista las referencias que quedaron con [VERIFICAR].
+</formato>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** La IA mostró primero la tabla con el origen de cada apartado y después escribió `reports/analytical_report.md` con los 10 apartados, las 6 figuras en formato APA y 4 tablas. Ejecuté el prompt dos veces; en la segunda, la IA encontró el borrador existente, comparó cada cifra con las salidas del notebook y corrigió dos frases: la que describía las ramas de Git y la lista incompleta de técnicas de IA. Dejó con [VERIFICAR] las 6 referencias del Ministerio de Defensa porque el año no estaba en el repositorio, en vez de inventarlo. Con apoyo de un asistente de IA consulté los metadatos de cada conjunto en datos.gov.co: los seis títulos coinciden con el README y todos se actualizaron en 2026, antes de mi descarga del 2 de diciembre de 2026. Esos datos los incluí en el prompt 2. Comprobé que las rutas de las 6 figuras existen.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (modelo Claude Opus 5.5) |
+| Técnica(s) de prompting | Autoverificación o crítica, Refinamiento iterativo, Delimitadores, Restricciones, Formato de salida |
+| Objetivo del prompt | Completar las referencias del Ministerio de Defensa, comprobar cada cifra del informe contra el notebook, revisar citas y redacción, y verificar el formato APA |
+| Evidencia del resultado | `reports/analytical_report.md` y `reports/analytical_report.pdf`; `docs/ai_conversations/momento7_informe.md` |
 
 ```text
+<instruccion>
+Revisa reports/analytical_report.md en tres partes y corrígelo.
 
+Parte A. Referencias del Ministerio de Defensa:
+Verifiqué los años en datos.gov.co: los seis conjuntos fueron actualizados en 2026. Reemplaza las 6 referencias con [VERIFICAR] por las de <referencias_mindefensa>, y cambia las 15 marcas [VERIFICAR año] de las citas y notas por la cita que corresponda (2026a a 2026f, según la conducta). Cuando una tabla o figura use las 7 conductas, cita los seis conjuntos: (Ministerio de Defensa Nacional, 2026a, 2026b, 2026c, 2026d, 2026e, 2026f).
+
+Parte B. Autoverificación de cifras (muéstramela antes de corregir):
+1. Haz una tabla con cada cifra del informe, la sección del informe donde aparece y la celda o salida del notebook donde se ve. Marca cualquier cifra que no encuentres en el notebook.
+2. Confirma que cada cita del texto tiene su referencia en la lista y que cada referencia de la lista se cita en el texto.
+3. Señala cualquier frase que afirme una causa o que hable de "criminalidad" o "delitos" cuando debería decir "casos registrados".
+
+Parte C. Revisión de formato:
+1. Confirma que el resumen ejecutivo tiene máximo 250 palabras.
+2. Confirma que las 6 figuras están numeradas en orden, con título en cursiva, ruta relativa válida y nota.
+3. Confirma que no queda ninguna marca [VERIFICAR].
+</instruccion>
+
+<referencias_mindefensa>
+Ministerio de Defensa Nacional. (2026a). Extorsión [Conjunto de datos]. Datos Abiertos Colombia. Recuperado el 2 de diciembre de 2026, de https://www.datos.gov.co/d/q2ib-t9am
+Ministerio de Defensa Nacional. (2026b). Homicidio [Conjunto de datos]. Datos Abiertos Colombia. Recuperado el 2 de diciembre de 2026, de https://www.datos.gov.co/d/m8fd-ahd9
+Ministerio de Defensa Nacional. (2026c). Hurto a residencias [Conjunto de datos]. Datos Abiertos Colombia. Recuperado el 2 de diciembre de 2026, de https://www.datos.gov.co/d/7mn7-vzqp
+Ministerio de Defensa Nacional. (2026d). Hurto a vehículos [Conjunto de datos]. Datos Abiertos Colombia. Recuperado el 2 de diciembre de 2026, de https://www.datos.gov.co/d/csb4-y6v2
+Ministerio de Defensa Nacional. (2026e). Hurto abigeato [Conjunto de datos]. Datos Abiertos Colombia. Recuperado el 2 de diciembre de 2026, de https://www.datos.gov.co/d/p88b-5ac7
+Ministerio de Defensa Nacional. (2026f). Hurto personas [Conjunto de datos]. Datos Abiertos Colombia. Recuperado el 2 de diciembre de 2026, de https://www.datos.gov.co/d/4rxi-8m8d
+</referencias_mindefensa>
+
+<restricciones>
+- Modifica solo reports/analytical_report.md.
+- No agregues cifras nuevas ni referencias distintas de las permitidas.
+- Si una cifra no está en el notebook, no la cambies por otra: elimínala o reformula la frase sin ella, y dímelo.
+- No hagas git add, commit ni push.
+</restricciones>
+
+<formato>
+1. Parte B: la tabla de cifras y las listas de problemas encontrados.
+2. Lista de los cambios que hiciste en el archivo.
+3. Resultado de la Parte C.
+</formato>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** La IA hizo la autoverificación antes de corregir: con un script buscó cada número del informe en el texto y las salidas del notebook y armó la tabla cifra–celda. Todas las cifras de datos tienen respaldo; las únicas sin celda son el año de la cita de Hunter (2007), las versiones de software de `requirements.txt` y la etiqueta "0,0 %", citada como ejemplo de un error de la IA. Confirmó que cada cita tiene su referencia y cada referencia se cita, y corrigió la cita del Banco Mundial, que no estaba en formato APA. Encontró y corrigió 7 frases que hablaban de "delitos" en lugar de casos registrados o que sonaban causales, como "parte de esta relación se debe al tiempo". Reemplazó las 15 marcas [VERIFICAR] por 2026a a 2026f; en la figura 5 cita solo 2026d y 2026f, porque Hurto de moto sale del conjunto de Hurto a vehículos y Hurto a persona del de Hurto personas. El resumen ejecutivo quedó en 250 palabras y las 6 figuras están numeradas, con título en cursiva, nota y ruta válida. Abrí cada enlace de la lista de referencias y comprobé que existe. Revisé el PDF exportado: se ven las 6 figuras y las tablas completas.
 
 **Prompt 3:**
 
@@ -1211,7 +1321,7 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 5. Análisis bivariado | | | X | X | X | X | X | X | X | | | |
 | 6. Visualización | | | X | X | X | X | X | | | X | | X |
 | 7. Hallazgos | | X | X | X | X | X | X | | | X | X | |
-| 8. Informe | | | | | | | | | | | | |
+| 8. Informe | | | X | X | X | X | X | | X | X | X | |
 | 9. Repositorio | | | | | | | | | | | | |
 | 10. Sustentación | | | | | | | | | | | | |
 | 11. Depuración | | | X | X | X | X | X | X | | | | |
@@ -1231,6 +1341,8 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 7. Hallazgos | En el hallazgo 4 afirmó que "los totales anuales no dependen de uno o dos meses", algo que no se calculó | Lo contrasté con abril de 2020 (501 casos frente a una media de 2.121,49) en el año base | Prompt 2 de autoverificación: la frase se reemplazó por una advertencia sobre el año base |
 | 7. Hallazgos | Omitió el hallazgo de comunas para cumplir el límite de palabras | Noté que faltaba el análisis por segmentos que pide la guía | Amplié el límite y pedí el hallazgo 5 con su recomendación |
 | 7. Hallazgos | Tituló un hallazgo "Extorsión creció todos los años", aunque en 2021 la variación fue de +0,3 % | La propia IA lo detectó en la autoverificación | El título quedó "Extorsión no tuvo ninguna caída anual" |
+| 8. Informe | Usó "delitos" en lugar de "casos registrados" y frases que sonaban causales, como "parte de esta relación se debe al tiempo" | La propia IA las detectó en la autoverificación del prompt 2 | Se reescribieron las 7 frases |
+| 8. Informe | Escribió una cita del Banco Mundial sin formato APA: "(Banco Mundial, VC.IHR.PSRC.P5)" | Cruce de citas y referencias del prompt 2 | Quedó "indicador VC.IHR.PSRC.P5 (Banco Mundial, s. f.)" |
 
 ### 12.3 Reflexión final
 
@@ -1253,6 +1365,7 @@ Responde en un párrafo cada pregunta:
 | 5. Análisis bivariado | `docs/ai_conversations/momento5_bivariado.md` |
 | 6. Visualización | `docs/ai_conversations/momento5_bivariado.md` |
 | 7. Hallazgos | `docs/ai_conversations/momento6_hallazgos.md` |
+| 8. Informe | `docs/ai_conversations/momento7_informe.md` |
 | 11. Depuración | `docs/ai_conversations/momento3_carga.md` |
 
 ### 12.5 Declaración de uso responsable
