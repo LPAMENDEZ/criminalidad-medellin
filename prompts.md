@@ -601,16 +601,63 @@ Al final, una tabla con las figuras propuestas: Nombre del archivo, Tipo de grá
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (modelo Claude Opus 5.5) |
+| Técnica(s) de prompting | Rol o persona, Contexto estructurado, Delimitadores, Descomposición o encadenamiento, Restricciones, Formato de salida, Cadena de pensamiento (paso a paso) |
+| Objetivo del prompt | Obtener las tablas que responden las subpreguntas 2 a 5, la correlación entre los casos mensuales de las conductas y el análisis por comunas, como primera parte de una tarea dividida en pasos (las figuras se pidieron después) |
+| Evidencia del resultado | Sección 5 (5.1 a 5.6) de `notebooks/analytical_report.ipynb`; `docs/ai_conversations/momento5_bivariado.md` |
 
 ```text
+<rol>
+Actúa como analista de datos senior especializado en Pandas y estadística descriptiva. Explicas de forma sencilla para una aprendiz del SENA.
+</rol>
 
+<contexto>
+Proyecto SENA de análisis descriptivo de delitos en Medellín (2020–2025).
+Pregunta analítica: ¿Cuáles son los delitos con mayor cantidad de casos registrados en Medellín y cómo ha variado su número de casos entre 2020 y 2025?
+La subpregunta 1 (qué delitos tienen más casos) ya está respondida en el análisis univariado.
+Estoy en el análisis bivariado de notebooks/analytical_report.ipynb. Estas variables ya están cargadas:
+- annual (42 × 6), fuente Ministerio de Defensa: anio, conducta, casos, participacion_pct, variacion_anual_pct (vacía en 2020 y en Hurto de semoviente 2025), ranking_anio. Una fila por año y conducta.
+- monthly (504 × 4), fuente Ministerio de Defensa: anio, mes, conducta, casos. 72 meses × 7 conductas, incluye los meses con 0 casos.
+- comunas (520 × 4), fuente Alcaldía de Medellín (MEData): anio, conducta, codigo_comuna (Int64; 1–16 comunas, 50–90 corregimientos, 12 vacíos = "SIN DATO", 5.762 casos), casos. Años 2020–2023, pero 2023 solo tiene enero a noviembre.
+Conductas: Hurto a persona, Hurto de moto, Hurto a residencia, Hurto de carro, Extorsión, Homicidio, Hurto de semoviente.
+Meses atípicos ya identificados (regla 1,5 × RIC): abril de 2020 en Hurto a persona y Hurto de carro, diciembre de 2020 en Extorsión y diciembre de 2025 en Hurto de moto.
+</contexto>
+
+<subpreguntas>
+2. ¿Se mantiene cada año el mismo orden de los delitos con más casos?
+3. ¿Cómo cambió el número de casos de cada delito entre 2020 y 2025?
+4. ¿En qué años hubo los mayores aumentos o caídas de cada delito? Criterio: si el año anterior tuvo menos de 30 casos, esa variación se marca como "base baja" y no se interpreta.
+5. Dentro de cada año, ¿los casos se reparten de forma pareja entre los meses o hay meses con picos?
+</subpreguntas>
+
+<instruccion>
+Esta es la primera parte de una tarea dividida en pasos: ahora solo quiero las TABLAS y los cálculos. Las figuras las pediré después.
+Escribe el código en celdas separadas, una por análisis:
+1. Subpregunta 2: tabla de ranking por conducta y año, y una forma de saber qué conductas cambiaron de puesto.
+2. Subpregunta 3: tabla de casos por conducta y año, y el cambio absoluto y porcentual entre 2020 y 2025 de cada conducta.
+3. Subpregunta 4: tabla de variación anual por conducta y año, con las celdas de base baja marcadas, y el año de mayor aumento y de mayor caída de cada conducta (sin contar base baja).
+4. Subpregunta 5: casos por mes del año (enero a diciembre) para cada conducta, usando el promedio de los 6 años, para ver si hay meses que se repiten como altos o bajos.
+5. Relación entre dos variables cuantitativas: matriz de correlación de los casos mensuales entre conductas. Indica qué método usar (Pearson o Spearman) y por qué, teniendo en cuenta los meses atípicos.
+6. Análisis por segmentos (comunas): total de casos por comuna o corregimiento en 2020–2022 (años completos), con el grupo "Sin dato" aparte y su porcentaje, y las 10 zonas con más casos.
+Después de cada celda, explica paso a paso qué debo observar en la salida.
+</instruccion>
+
+<restricciones>
+- Usa solo pandas. Usa groupby, agg o pivot_table.
+- No modifiques annual, monthly ni comunas: crea resultados nuevos.
+- No mezcles datos del Ministerio de Defensa con datos de la Alcaldía en una misma tabla.
+- No uses 2023 en el análisis por comunas, porque está incompleto.
+- No afirmes causas: el análisis es descriptivo. Una correlación no indica que una conducta cause la otra.
+- No inventes cifras: yo ejecutaré el código.
+- No modifiques ningún archivo: entrégame el código para pegarlo en el notebook.
+</restricciones>
+
+<formato>
+Para cada celda: un título corto, el bloque de código comentado y, debajo, una lista de máximo 5 viñetas con qué observar en la salida.
+</formato>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Revisé el código antes de ejecutarlo: usa solo pandas con `groupby`, `agg` o `pivot_table`, no modifica `annual`, `monthly` ni `comunas`, no mezcla fuentes y excluye 2023 en el análisis por comunas. La IA agregó comprobaciones propias que confirmé al ejecutar: `ranking_anio` coincide con un ranking calculado desde los casos y no hay empates (`True` y `True`); la variación anual recalculada difiere como máximo 0,047 puntos de `variacion_anual_pct`, por el redondeo del archivo; la tabla mensual es de 72 × 7, y en comunas hay 21 zonas y la suma de zonas más "Sin dato" es igual al total (`True`). Recomendó Spearman por los meses atípicos y calculó Pearson para comparar; las diferencias de hasta 0,15 en los pares con Hurto de moto y Hurto de carro confirmaron que los extremos influyen. Por su cuenta aplicó el criterio de base baja también al cambio 2020 → 2025; lo acepté por coherencia, y solo afecta a Hurto de semoviente. Al revisar las salidas encontré que 2020 fue el año con menos casos en Hurto a persona, Hurto de moto y Extorsión, así que contrasté el cambio con 2021 (Hurto a persona: +40,2 % frente a 2020, pero +5,2 % frente a 2021) para no exagerar los aumentos. También encontré que en 2020–2022 solo 137 casos (0,10 %) no tienen comuna, así que casi todos los 5.762 casos sin comuna son de 2023. Las 6 celdas se ejecutaron sin errores. Redacté las interpretaciones con apoyo de un asistente de IA a partir de mis resultados y revisé cada cifra contra las salidas del notebook.
 
 **Prompt 2:**
 
@@ -652,31 +699,103 @@ Al final, una tabla con las figuras propuestas: Nombre del archivo, Tipo de grá
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (modelo Claude Opus 5.5) |
+| Técnica(s) de prompting | Rol o persona, Contexto estructurado, Delimitadores, Generación de alternativas, Restricciones, Formato de salida |
+| Objetivo del prompt | Comparar 2 o 3 alternativas de gráfica para cada una de las 4 figuras del análisis bivariado y obtener el código de la recomendada |
+| Evidencia del resultado | Sección 5.7 de `notebooks/analytical_report.ipynb`; figuras 3 a 6 en `reports/figures/`; `docs/ai_conversations/momento5_bivariado.md` |
 
 ```text
+<rol>
+Actúa como analista de datos experto en visualización con Matplotlib y Seaborn. Explicas de forma sencilla para una aprendiz del SENA.
+</rol>
 
+<contexto>
+Proyecto SENA de análisis descriptivo de delitos en Medellín (2020–2025). Estoy en la sección 5 (análisis bivariado) de notebooks/analytical_report.ipynb y necesito las figuras.
+Ya tengo dos figuras con este estilo, que las nuevas deben mantener: color principal "#2F6EBA", título y ejes en español, unidad en el eje, sin bordes superior y derecho, cuadrícula gris clara, nota "Fuente: ..." abajo a la izquierda y plt.savefig(FIGURES / "nombre_en_ingles.png", dpi=150, bbox_inches="tight").
+Variables ya calculadas en el notebook:
+- casos_anio: tabla conducta × año (2020–2025) con los casos (fuente Ministerio de Defensa). Hurto a persona tiene entre 17.776 y 32.439 casos por año; las demás conductas entre 0 y 6.522.
+- var: filas por conducta y año (2021–2025) con las columnas variacion_anual_pct, casos_anterior, cambio_abs y base_baja (True cuando el año anterior tuvo menos de 30 casos; solo ocurre en Hurto de semoviente).
+- casos_mes: tabla de 72 meses (índice anio, mes) × 7 conductas con los casos mensuales.
+- corr_spearman: matriz de correlación de Spearman de casos_mes.
+- zonas: total de casos 2020–2022 por codigo_comuna (21 zonas), con las columnas casos, tipo ("Comuna" o "Corregimiento") y pct_del_total (fuente MEData, Alcaldía). Hay además 137 casos sin comuna (0,10 %).
+- FIGURES: carpeta reports/figures.
+</contexto>
+
+<instruccion>
+Necesito 4 figuras nuevas. Para cada una:
+1. Propón 2 o 3 alternativas de gráfica, con una ventaja y una desventaja de cada una.
+2. Recomienda una y explica por qué.
+3. Escribe el código completo de la alternativa recomendada.
+
+Las 4 figuras:
+a. Evolución de los casos por conducta entre 2020 y 2025 (usa casos_anio). Debe verse bien aunque Hurto a persona tenga muchos más casos que las demás.
+b. Variación anual (%) por conducta y año (usa var). Las celdas con base_baja deben verse distintas y no interpretarse como un valor.
+c. Relación entre los casos mensuales de Hurto a persona y Hurto de moto (usa casos_mes), mostrando en la figura el coeficiente de Spearman calculado con corr_spearman, no escrito a mano.
+d. Casos por comuna y corregimiento en 2020–2022 (usa zonas), diferenciando comunas de corregimientos.
+</instruccion>
+
+<restricciones>
+- Usa solo pandas, matplotlib y seaborn.
+- No modifiques casos_anio, var, casos_mes, corr_spearman ni zonas.
+- Los números que aparezcan en las figuras deben salir de las variables, nunca escritos a mano.
+- Usa formato colombiano en las etiquetas numéricas: punto de miles y coma decimal.
+- No pongas en las figuras textos que afirmen causas.
+- No mezcles en una figura datos del Ministerio de Defensa con datos de MEData.
+- No modifiques ningún archivo: entrégame el código para pegarlo en el notebook.
+</restricciones>
+
+<formato>
+Para cada figura (a, b, c, d):
+1. Una tabla con las columnas: Alternativa, Ventaja, Desventaja.
+2. La recomendación en 2 o 3 líneas.
+3. El código comentado.
+4. Una lista de máximo 4 viñetas con qué observar en la figura.
+Al final, una tabla con las 4 figuras: Nombre del archivo, Tipo de gráfica, Subpregunta que responde.
+</formato>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Para cada figura la IA propuso 2 o 3 alternativas con su ventaja y su desventaja. Acepté sus 4 recomendaciones: un panel de líneas por conducta (descartó la escala logarítmica porque Hurto de semoviente tuvo 0 casos en 2024), un mapa de calor centrado en 0 % con la base baja en gris rayado, una dispersión con un color por año (descartó el doble eje vertical por engañoso) y barras horizontales que distinguen comunas y corregimientos. Revisé el código: todos los números de las figuras salen de las variables (ρ, porcentajes, años y el umbral de 30), usa formato colombiano, no mezcla fuentes y las notas aclaran que la correlación no es causa y que los totales no están ajustados por población. El notebook se ejecutó sin errores y quedaron 6 figuras de 5 tipos en `reports/figures/`. Revisé cada imagen: las figuras 3, 4 y 6 se leen bien, pero en la figura 5 los 6 tonos de azul no se distinguían, la leyenda tapaba parte del área de datos y los meses atípicos no estaban identificados, lo que corregí con el prompt 2. La IA afirmó haber comprobado con un validador que el azul y el naranja de la figura 6 se distinguen con daltonismo; no pude verificarlo, pero cada barra lleva su valor escrito, así que el color no es la única forma de leerla.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (modelo Claude Opus 5.5) |
+| Técnica(s) de prompting | Refinamiento iterativo, Contexto estructurado, Delimitadores, Restricciones |
+| Objetivo del prompt | Corregir la figura 5: colores distinguibles por año, leyenda fuera del área de datos y meses atípicos identificados |
+| Evidencia del resultado | Figura 5 (`reports/figures/monthly_person_vs_motorcycle_theft_scatter_2020_2025.png`) en la sección 5.7 de `notebooks/analytical_report.ipynb`; `docs/ai_conversations/momento5_bivariado.md` |
 
 ```text
+<contexto>
+Revisé la figura c (monthly_person_vs_motorcycle_theft_scatter_2020_2025.png) en el notebook y tiene tres problemas:
+1. Los 6 tonos de azul de la paleta "Blues" casi no se distinguen: no se puede saber si un punto es de 2022, 2023 o 2024.
+2. La leyenda "Año" quedó dentro del área de datos, abajo a la derecha, muy cerca de algunos puntos.
+3. Los dos meses atípicos que se ven separados del resto (abril de 2020 en Hurto a persona y diciembre de 2025 en Hurto de moto) no están identificados.
+</contexto>
 
+<instruccion>
+1. Corrige la figura c:
+   a. Usa una paleta secuencial con más contraste entre años, que también se distinga con daltonismo. Explica en una línea por qué la elegiste.
+   b. Mueve la leyenda fuera del área de datos, a la derecha.
+   c. Agrega una etiqueta corta junto a los dos meses atípicos (por ejemplo "abr-2020" y "dic-2025"). Identifícalos con código a partir de casos_mes (el mínimo de cada conducta), no escribiendo las coordenadas a mano.
+   d. Mantén todo lo demás: el recuadro con el ρ de Spearman tomado de corr_spearman, los títulos, los ejes, el formato colombiano, la nota de fuente y el nombre del archivo.
+2. Reemplaza en notebooks/analytical_report.ipynb SOLO la celda de código de la figura c (la que empieza con x_col, y_col = "Hurto a persona", "Hurto de moto") por el código corregido. JupyterLab está cerrado.
+3. Ejecuta el notebook completo desde cero:
+   .venv\Scripts\jupyter.exe nbconvert --to notebook --execute --inplace notebooks/analytical_report.ipynb
+   Confirma que no hay celdas con error y que las celdas de código están numeradas en orden desde 1.
+4. Muéstrame el código nuevo de la celda, explicando qué cambió en cada parte, y la salida de git status.
+</instruccion>
+
+<restricciones>
+- No cambies ninguna otra celda ni ningún otro archivo.
+- No modifiques casos_mes ni corr_spearman.
+- No escribas números a mano en la figura: todo debe salir de las variables.
+- No hagas git add, commit ni push.
+- Si algo falla, detente, muéstrame el error completo y no intentes otra solución sin preguntarme.
+</restricciones>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** La IA cambió la paleta a viridis, puso un borde gris a los puntos para que el amarillo de 2025 se vea sobre el fondo blanco, movió la leyenda a la derecha, fuera del área de datos, y agregó las etiquetas "abr-2020" y "dic-2025" calculadas con `idxmin()` sobre `casos_mes`. Revisé la imagen nueva: los años se distinguen mucho mejor, aunque dos años seguidos se parecen un poco, como advirtió la misma IA; la leyenda ya no tapa puntos, y las dos etiquetas coinciden con los meses atípicos del Momento 4 (501 casos de Hurto a persona en abril de 2020 y 156 de Hurto de moto en diciembre de 2025). Solo cambió la celda de la figura 5; el notebook se ejecutó completo sin errores, con las 29 celdas de código numeradas en orden.
 
 **Prompt 3:**
 
@@ -1008,8 +1127,8 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 2. Diccionario de datos | | | X | X | X | X | X | | X | | X | |
 | 3. Carga y validación | | | X | X | X | X | X | X | | | | |
 | 4. Análisis univariado | X | | X | X | X | X | X | X | | | | |
-| 5. Análisis bivariado | | | | | | | | | | | | |
-| 6. Visualización | | | | | | | | | | | | |
+| 5. Análisis bivariado | | | X | X | X | X | X | X | X | | | |
+| 6. Visualización | | | X | X | X | X | X | | | X | | X |
 | 7. Hallazgos | | | | | | | | | | | | |
 | 8. Informe | | | | | | | | | | | | |
 | 9. Repositorio | | | | | | | | | | | | |
@@ -1026,6 +1145,8 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 1, 2 y 3 | Varias respuestas empezaron con una línea en inglés aunque el prompt estaba en español | Lectura de la respuesta | Usé solo el contenido en español; no afectó los resultados |
 | 4. Análisis univariado | Dejó en el código de la figura 2 una línea sin uso (`for_ejes = None`) | La propia IA lo advirtió y lo confirmé al leer el código | Eliminé la línea antes de ejecutar |
 | 4. Análisis univariado | La etiqueta de la figura 1 redondeaba a un decimal y mostraba Hurto de semoviente como "0,0 %", como si no tuviera casos | Revisé la figura contra la tabla de frecuencias (0,01 %) | Cambié el redondeo a dos decimales |
+| 6. Visualización | En la figura 5 usó 6 tonos de azul que casi no se distinguían y dejó la leyenda dentro del área de datos | Revisé la imagen generada | Prompt 2 de refinamiento: paleta viridis, leyenda a la derecha y meses atípicos etiquetados |
+| 6. Visualización | Afirmó haber comprobado con un validador que los colores de la figura 6 se distinguen con daltonismo, algo que no pude verificar | La respuesta no mostraba el resultado de esa comprobación y no podía repetirla desde el notebook | No lo cité como comprobado; cada barra lleva su valor escrito, así que el color no es la única forma de leer la figura |
 
 ### 12.3 Reflexión final
 
@@ -1045,6 +1166,8 @@ Responde en un párrafo cada pregunta:
 | 3. Carga y validación | `docs/ai_conversations/momento3_carga.md` |
 | 4. Análisis univariado (ejercicio de práctica) | `docs/ai_conversations/momento1_zero_shot.md` |
 | 4. Análisis univariado | `docs/ai_conversations/momento4_univariado.md` |
+| 5. Análisis bivariado | `docs/ai_conversations/momento5_bivariado.md` |
+| 6. Visualización | `docs/ai_conversations/momento5_bivariado.md` |
 | 11. Depuración | `docs/ai_conversations/momento3_carga.md` |
 
 ### 12.5 Declaración de uso responsable
